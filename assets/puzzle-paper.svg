@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <path id="horizontal" d="M0 0H54C61 0 62 5 58 10C38 39 122 39 102 10C98 5 99 0 106 0H160M160 0H214C221 0 222 5 218 10C198 39 282 39 262 10C258 5 259 0 266 0H320"/>
+    <path id="vertical" d="M0 0V54C0 61 5 62 10 58C39 38 39 122 10 102C5 98 0 99 0 106V160M0 160V214C0 221 5 222 10 218C39 198 39 282 10 262C5 258 0 259 0 266V320"/>
+    <path id="horizontal-alt" d="M0 160H54C61 160 62 155 58 150C38 121 122 121 102 150C98 155 99 160 106 160H160M160 160H214C221 160 222 155 218 150C198 121 282 121 262 150C258 155 259 160 266 160H320"/>
+    <path id="vertical-alt" d="M160 0V54C160 61 155 62 150 58C121 38 121 122 150 102C155 98 160 99 160 106V160M160 160V214C160 221 155 222 150 218C121 198 121 282 150 262C155 258 160 259 160 266V320"/>
+    <g id="seams" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#horizontal"/><use href="#horizontal" transform="translate(0 320)"/>
+      <use href="#vertical"/><use href="#vertical" transform="translate(320 0)"/>
+      <use href="#horizontal-alt"/><use href="#vertical-alt"/>
+    </g>
+  </defs>
+  <use href="#seams" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.1" transform="translate(1 1)"/>
+  <use href="#seams" stroke="#627889" stroke-opacity=".31" stroke-width="1.2"/>
+</svg>

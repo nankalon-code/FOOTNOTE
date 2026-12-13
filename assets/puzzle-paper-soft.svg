@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+<defs>
+<!-- Every colored cell is bounded by the same shared interlocking seams. -->
+<path id="piece-a" d="M0 0H54C61 0 62 5 58 10C38 39 122 39 102 10C98 5 99 0 106 0H160V54C160 61 155 62 150 58C121 38 121 122 150 102C155 98 160 99 160 106V160H106C99 160 98 155 102 150C122 121 38 121 58 150C62 155 61 160 54 160H0V106C0 99 5 98 10 102C39 122 39 38 10 58C5 62 0 61 0 54Z"/>
+<path id="piece-b" d="M160 0H214C221 0 222 5 218 10C198 39 282 39 262 10C258 5 259 0 266 0H320V54C320 61 325 62 330 58C359 38 359 122 330 102C325 98 320 99 320 106V160H266C259 160 258 155 262 150C282 121 198 121 218 150C222 155 221 160 214 160H160V106C160 99 155 98 150 102C121 122 121 38 150 58C155 62 160 61 160 54Z"/>
+<path id="piece-c" d="M0 160H54C61 160 62 155 58 150C38 121 122 121 102 150C98 155 99 160 106 160H160V214C160 221 155 222 150 218C121 198 121 282 150 262C155 258 160 259 160 266V320H106C99 320 98 325 102 330C122 359 38 359 58 330C62 325 61 320 54 320H0V266C0 259 5 258 10 262C39 282 39 198 10 218C5 222 0 221 0 214Z"/>
+<path id="piece-d" d="M160 160H214C221 160 222 155 218 150C198 121 282 121 262 150C258 155 259 160 266 160H320V214C320 221 325 222 330 218C359 198 359 282 330 262C325 258 320 259 320 266V320H266C259 320 258 325 262 330C282 359 198 359 218 330C222 325 221 320 214 320H160V266C160 259 155 258 150 262C121 282 121 198 150 218C155 222 160 221 160 214Z"/>
+</defs>
+<g fill="#f5eeee"><rect width="640" height="640"/></g>
+<g stroke="#6c7d85" stroke-opacity=".25" stroke-width="1.4" stroke-linejoin="round">
+<g><use href="#piece-a" fill="#f2edeb"/><use href="#piece-b" fill="#e2e8ea"/><use href="#piece-c" fill="#efe3e1"/><use href="#piece-d" fill="#f0eeea"/></g>
+<g transform="translate(320 0)"><use href="#piece-a" fill="#e6e9df"/><use href="#piece-b" fill="#f3efeb"/><use href="#piece-c" fill="#f6eded"/><use href="#piece-d" fill="#e2e8ea"/></g>
+<g transform="translate(0 320)"><use href="#piece-a" fill="#f4efec"/><use href="#piece-b" fill="#e6e9df"/><use href="#piece-c" fill="#e2e8ea"/><use href="#piece-d" fill="#f1edeb"/></g>
+<g transform="translate(320 320)"><use href="#piece-a" fill="#efe3e1"/><use href="#piece-b" fill="#f4eeeb"/><use href="#piece-c" fill="#eeefe8"/><use href="#piece-d" fill="#e6e9df"/></g>
+</g>
+</svg>
