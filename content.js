@@ -20,7 +20,7 @@ const PUBLISHED_POSTS = [
     title: 'The art of slowing down',
     format: 'Japan edition · 8 illustrated pages',
     description: 'Tea, calligraphy and textiles tell a story of Kyoto through the care that goes into everyday things.',
-    image: 'assets/japan-edition/page-1.jpg',
+    image: 'assets/japan-edition/page-1.webp',
     url: '#japan-edition'
   }
 ];

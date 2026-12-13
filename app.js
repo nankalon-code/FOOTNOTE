@@ -225,8 +225,8 @@ function japanEdition() {
   const pages = JAPAN_EDITION_PAGES.map(([title, summary], index) => {
     const page = index + 1;
     return `<figure class="edition-page">
-      <img src="assets/japan-edition/page-${page}.jpg" width="1122" height="1402"
-        alt="Illustrated page ${page}: ${title}" loading="${index < 2 ? 'eager' : 'lazy'}">
+      <img src="assets/japan-edition/page-${page}.webp" width="1122" height="1402"
+        alt="Illustrated page ${page}: ${title}" loading="${index === 0 ? 'eager' : 'lazy'}">
       <figcaption><span>${page} / ${JAPAN_EDITION_PAGES.length}</span><div><h2>${title}</h2><p>${summary}</p></div></figcaption>
     </figure>`;
   }).join('');
@@ -257,7 +257,7 @@ function aboutFootnote() {
         <a href="#japan-edition">Read the Japan edition</a>
       </section>
       <figure class="about-print">
-        <img src="assets/mascots.png" alt="Footnote’s illustrated readers and their cat" loading="lazy">
+        <img src="assets/mascots.webp" alt="Footnote’s illustrated readers and their cat" loading="lazy">
         <figcaption>Footnote’s illustrated companions</figcaption>
       </figure>
     </div>
