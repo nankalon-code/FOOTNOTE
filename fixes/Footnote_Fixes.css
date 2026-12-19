@@ -1,0 +1,58 @@
+/* Load after Footnote's existing stylesheet. Keep the current story grid and frames. */
+#home #stories .story .story-art[data-art] {
+  width:100% !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+  container-type:size;
+}
+#home #stories .story .story-art[data-art]::after {
+  content:"" !important;
+  clip-path:none !important; opacity:1 !important; mask:none !important; border:0 !important; box-shadow:none !important; z-index:0 !important; filter:none !important; mix-blend-mode:normal !important;
+  display:block !important;
+  position:absolute !important;
+  inset:auto !important;
+  left:50% !important;
+  top:50% !important;
+  width:max(100cqw,101.365cqh) !important;
+  height:auto !important;
+  aspect-ratio:1263/1246;
+  transform:translate(-50%,-50%) !important;
+  background-image:inherit !important;
+  background-position:inherit !important;
+  background-size:200% auto !important;
+  background-repeat:no-repeat !important;
+  pointer-events:none;
+}
+#home #stories .story .story-art[data-art]::before {z-index:1}
+/* Keep existing mobile puzzle shapes, type, tape, colours and rotations.
+   Let each row accommodate the tallest caption, with clearance for photo tilt. */
+@media(max-width: 760px){
+ #home .collage-index .object-map {
+   aspect-ratio:auto !important;
+   height:auto !important;
+   grid-template-rows:repeat(3,1fr) !important;
+ }
+ #home .collage-index .object-map .object-link {
+   height:auto !important;
+   aspect-ratio:auto !important;
+   grid-template-rows:auto auto 1fr !important;
+   align-items:start !important;
+   min-width:0;
+ }
+ #home .collage-index .object-link .index-fragment {
+   height:auto !important;
+   grid-template-rows:auto !important;
+   margin-block:6px 9px !important;
+ }
+ #home .collage-index .object-link .index-fragment-photo {
+   height:auto !important;
+   width:83% !important;
+   aspect-ratio:1.22 !important;
+ }
+ #home .collage-index .object-link .index-title-block {
+   height:auto !important;
+   align-self:start !important;
+   min-width:0;
+   overflow-wrap:break-word;
+ }
+}
