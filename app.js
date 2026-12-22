@@ -2,7 +2,8 @@ const q=s=>document.querySelector(s), country=CONFIG.countries[CONFIG.activeCoun
 
 const storyCard=s=>`<a class="story" href="#story-${s.id}"><div class="story-art ${s.color}" data-art="${s.id}"><img src="assets/${s.id}.svg" alt=""></div><div class="story-text"><span class="eyebrow">${s.desk}</span><h3>${s.title}</h3><p>${s.desc}</p><b>Coming soon</b></div></a>`;
 const deskCards=()=>DESKS.map(([title,desc,symbol],i)=>`<a class="desk folder-desk" href="${i===3?'#story-policy':i===4?'#play':'#desk-'+i}"><div class="folder-visual" aria-hidden="true"><div class="folder-back"></div><div class="folder-insert"><span class="object-cutout obj-${["camera","book","scissors","newspaper","pieces"][i]}"></span></div><div class="folder-front"><span class="folder-index">FILE 0${i+1}</span><span class="folder-line"></span></div></div><div class="folder-detail"><h3>${title}</h3><p>${desc}</p></div></a>`).join('');
-const head=(label,title,desc)=>`<div class="pagehead"><span class="eyebrow">${label}</span><h1>${title}</h1><p>${desc}</p></div>`;
+const mobile='<svg class="hanging" viewBox="-10 0 296 157" aria-hidden="true"><use href="#mobile"/></svg>';
+const head=(label,title,desc)=>`<div class="pagehead">${mobile}<span class="eyebrow">${label}</span><h1>${title}</h1><p>${desc}</p></div>`;
 function render(){let path=location.hash.slice(1)||'home';document.body.dataset.page=path.split('-')[0];q('#home').hidden=path!=='home';q('#route').hidden=path==='home';document.querySelectorAll('.pressnav a').forEach(a=>a.hash==='#'+sectionFor(path)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));let html='';if(path==='shop'||path==='archive')html=shop();else if(path==='country')html=countryEdition();else if(path==='desks')html=head('THE EDITORIAL DESKS','The desks','Open a file to see what we’re working on.')+'<div class="desk-grid">'+deskCards()+'</div>';else if(path.startsWith('desk-')){let d=DESKS[Number(path.slice(5))];if(d){
   const story=PUBLISHED_POSTS.find(post=>post.url===['#frames','#margins','#repair-essay'][Number(path.slice(5))]);
   html=head('THE DESKS',d[0],d[1])+(story?`<p><a class="button" href="${story.url}">${story.title} →</a></p>`:'<p>Articles coming soon.</p>')+'<a href="#desks">All desks</a>';
@@ -30,6 +31,11 @@ else if(path==='about')html=aboutFootnote();
 else if(path==='play')html=head('THE GAMES DESK','Puzzle break','Choose a game and take five.')+
   '<div class="game-tabs"><button data-game="0">Mini crossword</button><button data-game="1">Photo swap</button><button data-game="2">Word jumble</button></div>'+puzzleMarkup()+'<div class="quiz"><span class="eyebrow">WORD SCRAMBLE · 1 OF 1</span><h2 class="scramble">N I R P T</h2><p>Unscramble what a press does.</p><form id="quiz"><label for="answer">Your answer</label><div class="formrow"><input id="answer" required autocomplete="off"><button>Check</button></div></form><p id="feedback" role="status"></p><button id="reset" class="outline">Reset puzzle</button></div>';
 if(path!=='home')q('#route').innerHTML=html||head('NOT FOUND','A missing footnote.','<a href="#home">Return home</a>');
+if(country.name==='Japan' && ['country','japan-edition'].includes(path)){
+  const banner=q('#route .pagehead');
+  banner.classList.add('kyoto');
+  banner.insertAdjacentHTML('beforeend',spring()+'<aside class="letter">'+(path==='country'?'Dear reader, <br>Save a little time for Kyoto.':'My favourite detail? <br>The threads on page six.')+'</aside>');
+}
 if (path === 'social' && PUBLISHED_POSTS.length) renderPublishedPosts(q('#published-archive'), PUBLISHED_POSTS);if(path==='play'){initPuzzles();const tabs=q('.game-tabs').querySelectorAll('button');
 const panels=document.querySelectorAll('#route .puzzle-workshop,#route .quiz');
 tabs.forEach((tab,i)=>tab.onclick=()=>{
@@ -68,8 +74,31 @@ function notebook(path){
     <div class="repair-essay-body">${paragraphs.map(line=>'<p>'+line+'</p>').join('')}</div>
     ${path==='margins'?footnoteBox('A pencil singles out one line. A camera singles out one instant. Who gets to choose what survives?', 'Read the photography notebook','#frames'):footnoteBox('What happens when someone else marks a favourite moment in a book you just bought?', 'Read about second-hand books','#margins')}</article>`;
 }
-window.addEventListener('hashchange',render);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let turn, previous=location.hash||'#home';
+function changeSection(){
+  if(turn){
+    turn.skipTransition();
+    turn=null;
+    previous=location.hash||'#home';
+    render();
+    return;
+  }
+  const next=location.hash||'#home';
+  const order=['home','social','desks','country','play','people','about','shop'];
+  const rank=hash=>order.indexOf(sectionFor(hash.slice(1)));
+  document.documentElement.classList.toggle('turn-back',rank(next)<rank(previous));
+  previous=next;
+  if(reduced.matches || !document.startViewTransition){render();return}
+  const active=document.startViewTransition(render);
+  turn=active;
+  active.ready.catch(()=>{}); // A second navigation can skip the snapshot.
+  active.finished.finally(()=>{if(turn===active)turn=null});
+
+}
+window.addEventListener('hashchange',changeSection);
 render();
+
 
 function renderPublishedPosts(container, posts) {
   const cards = posts.map(post => {
@@ -148,6 +177,10 @@ function aboutFootnote() {
   </article>`;
 }
 
+function spring(){
+  return `<div class="spring" aria-hidden="true"><svg class="bough" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" fill="none"><defs><g id="blossom"><g fill="#ffcade" stroke="#b4516b" stroke-width="1.2"><path d="M0 0C-16-9-21-25-9-31-3-35 0-28 0-24 3-32 9-34 15-27 21-18 13-8 0 0Z"/><path d="M0 0C-16-9-21-25-9-31-3-35 0-28 0-24 3-32 9-34 15-27 21-18 13-8 0 0Z" transform="rotate(72)"/><path d="M0 0C-16-9-21-25-9-31-3-35 0-28 0-24 3-32 9-34 15-27 21-18 13-8 0 0Z" transform="rotate(144)"/><path d="M0 0C-16-9-21-25-9-31-3-35 0-28 0-24 3-32 9-34 15-27 21-18 13-8 0 0Z" transform="rotate(216)"/><path d="M0 0C-16-9-21-25-9-31-3-35 0-28 0-24 3-32 9-34 15-27 21-18 13-8 0 0Z" transform="rotate(288)"/></g><circle r="8" fill="#f4d681"/><g stroke="#9d4c63" stroke-width="1.2"><path d="M-9 0H9M0-9V9M-7-7L7 7M7-7L-7 7"/></g></g></defs><g stroke="#69474b" stroke-linecap="round"><path d="M505 9Q366 36 297 123T101 223Q53 251 5 309" stroke-width="12"/><path d="M367 71Q276 52 219 16M311 113Q206 100 126 135M262 157Q268 215 217 276M183 195Q106 175 69 111M115 219Q107 270 114 313M413 40Q399 79 425 137" stroke-width="5"/></g><g fill="#778252"><path d="M275 96Q220 68 220 89Q238 104 275 96M197 181Q189 140 207 143Q219 165 197 181M73 175Q29 163 33 186Q48 192 73 175M393 64Q372 20 390 30Q408 43 393 64"/></g><g transform="translate(219 18) scale(.85)"><use href="#blossom"/></g><g transform="translate(126 137) scale(.85) rotate(20)"><use href="#blossom"/></g><g transform="translate(217 276) scale(.95)"><use href="#blossom"/></g><g transform="translate(69 111) scale(.7)"><use href="#blossom"/></g><g transform="translate(114 313) scale(.6)"><use href="#blossom"/></g><g transform="translate(425 137) scale(.8)"><use href="#blossom"/></g><g transform="translate(312 105) scale(.88)"><use href="#blossom"/></g><g transform="translate(359 58) scale(.55)"><use href="#blossom"/></g><g transform="translate(168 200) scale(.58)"><use href="#blossom"/></g><g transform="translate(41 264) scale(.63)"><use href="#blossom"/></g></svg>
+  ${Array.from({length:16},(_,i)=>`<i style="--x:${5+i*5.8}%;--delay:${(i*7%16)*105}ms;--fall:${2600+(i%5)*240}ms"></i>`).join('')}</div>`;
+}
 function countryEdition() {
   const postcards = [
     ['Street life', 'street-contact'],
@@ -155,7 +188,7 @@ function countryEdition() {
     ['At the table', 'food-photo'],
     ['Sounds of a city', 'sound-photo']
   ];
-  return `${head('COUNTRY OF THE MONTH', country.name + ' / ' + country.script, 'What can everyday practices tell us about a place? Our first edition follows that question through tea, brushwork and weaving in Kyoto.')}
+  return `${head('COUNTRY OF THE MONTH', country.name + ' / ' + country.script, 'A bamboo whisk, an ink brush and a loom. Three ways to spend a slow afternoon in Kyoto.')}
     <p><a class="button" href="#japan-edition">Read the Japan edition</a></p>
     <section class="edition-postcards" aria-labelledby="edition-postcard-title">
       <h2 id="edition-postcard-title">Postcards from Japan</h2>
