@@ -17,6 +17,27 @@ const PEOPLE=[];
 // Each entry has title, format, description and url. Optional: image (approved local asset) and date (YYYY-MM-DD).
 const PUBLISHED_POSTS = [
   {
+    title: 'Who decides whether a garment can be repaired?',
+    format: 'Essay · Fashion & design',
+    description: 'A missing button can be a five-minute fix. A broken zipper can send a coat to the back of the wardrobe. What makes the difference?',
+    url: '#repair-essay',
+    cutout: 'scissors'
+  },
+  {
+    title: 'Who underlined this?',
+    format: 'Reading · Books & ideas',
+    description: 'A second-hand paperback comes with a stranger’s choice of sentences.',
+    url: '#margins',
+    cutout: 'book'
+  },
+  {
+    title: 'The photo just before the good one',
+    format: 'Notebook · Technology & memory',
+    description: 'What disappears when a phone chooses the best frame for you?',
+    url: '#frames',
+    cutout: 'camera'
+  },
+  {
     title: 'The art of slowing down',
     format: 'Japan edition · 8 illustrated pages',
     description: 'Tea, calligraphy and textiles tell a story of Kyoto through the care that goes into everyday things.',

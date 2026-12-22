@@ -1,0 +1,93 @@
+:root{--cream:#fff9eb;--cherry:#b52631;--black:#211d1b;--pink:#ffb5cb;--jigsaw-paper:none;--accent:var(--cherry)}
+html,body[data-page]{background:#f8f3e9;color:var(--black);font-family:"DM Sans",sans-serif}
+body #main,body .pressbar,body #colophon{width:min(94%,1270px);margin:auto;padding:0;max-width:none;box-sizing:border-box}
+.pressbar,.pressnav,#colophon{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+.pressbar{min-height:96px;border-bottom:2px solid}
+.presslogo{width:clamp(165px,19vw,240px);flex:none}
+.presslogo .wordmark{width:100%;height:auto;display:block;max-height:none}
+.pressnav{font-size:clamp(13px,1.15vw,16px);font-weight:700}
+.pressnav a{padding:12px 0}
+.pressnav a:last-child,.introtext a{background:var(--black);color:var(--cream);padding:11px 20px;border-radius:30px;font:bold 15px 'DM Sans'}
+.pressnav a:hover,.pressnav a[aria-current],.introtext a:hover{color:var(--cherry);text-decoration:underline;text-underline-offset:5px}
+.pressnav a:last-child:hover,.pressnav a:last-child[aria-current],.introtext a:hover{background:var(--cherry);color:white;text-decoration:none}
+#main #cover{margin:0;width:100%;max-width:none;padding:0;border:0;background:radial-gradient(ellipse at 52% 110%,#fff6be,transparent 68%),#cfe8e7;overflow:visible}
+.coverline{display:flex;align-items:center;justify-content:space-between;padding:10px 3%;border-bottom:1px solid #23312e55;font:bold 11px 'DM Sans';letter-spacing:1.7px}
+.coverline b{font-size:22px;color:var(--cherry)}
+.lead{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;padding:3.5% 6% 2%;gap:5%;text-align:left}
+#cover h1{margin:0;font:700 clamp(42px,7.25vw,99px)/.94 Fraunces,Georgia,serif;letter-spacing:-.075em;color:var(--black)}
+#cover h1 em{color:var(--cherry);font-style:italic;position:relative}
+#cover h1 em:after{content:'';position:absolute;bottom:-5%;left:2%;width:98%;height:8%;border-top:3px solid;border-radius:50%;transform:rotate(-2deg)}
+.introtext p{font:400 clamp(16px,1.48vw,21px)/1.43 Georgia,serif;margin:0 0 18px;max-width:40ch}
+.introtext a{display:inline-block}
+#cover .curiosity-frieze-frame{width:100%;margin:0}
+.files,.goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.files{padding:54px 0 30px}
+.files a,.goods article{position:relative;padding:22px 6%;background:var(--tab,#ffb3c9);border-radius:0 14px 14px 14px;box-shadow:0 3px #211d1b;transition:transform .2s}
+.files a:nth-child(2),.goods article:nth-child(2){--tab:#d1de86}
+.files a:nth-child(3),.goods article:nth-child(3){--tab:#ffcd65}
+.files a:before{content:'';position:absolute;bottom:calc(100% - 1px);left:0;height:22px;width:42%;background:inherit;border-radius:12px 20px 0 0}
+.files a:after{content:'↗';position:absolute;right:6%;top:14px;font-size:24px}
+.files a:hover,.files a:focus-visible{transform:translateY(-6px);text-decoration:none}
+.files strong,.goods h2{display:block;font:700 clamp(26px,3.1vw,42px)/1.1 Fraunces;letter-spacing:-.055em;margin:12px 0 5px}
+.files small,.goods small{font:700 11px 'DM Sans';text-transform:uppercase;letter-spacing:1.3px;display:block;padding-right:20px}
+.files span{font-size:15px}
+body #colophon{border:0;border-top:1px solid;flex-wrap:wrap;background:none;padding:22px 0;font:bold 14px 'DM Sans'}
+#colophon b{margin-right:auto;font:italic bold 24px Fraunces}
+#colophon a{margin:0}
+#main #route{padding:24px 0 48px}
+#route .pagehead{padding:clamp(22px,4vw,56px);background:#cfe8e7;border:none;border-bottom:2px solid;margin:0 0 30px}
+#route .pagehead h1{font:italic 700 clamp(40px,6vw,84px)/1.02 Fraunces;letter-spacing:-.055em;color:#8e2031;margin:14px 0}
+#route .pagehead p{font:400 clamp(17px,1.6vw,21px)/1.5 Georgia;margin:0}
+#route .pagehead:after{display:none}
+.goods article{border-radius:12px}
+.goods img{width:100%;height:100%;object-fit:contain}
+.goods article>div{height:clamp(150px,18vw,235px);padding:12px;background:var(--cream);transform:rotate(-2deg);box-shadow:3px 4px #0002;margin:10px 0 28px}
+.goods article:last-child img{object-fit:cover}
+.game-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.game-tabs button{border:1px solid;background:var(--cream);color:var(--black);border-radius:25px;padding:12px 16px}
+.game-tabs [aria-pressed=true]{background:var(--black);color:white}
+#route [hidden]{display:none!important}
+@media(max-width:960px){
+.pressbar{flex-direction:column;gap:4px;padding-top:10px!important}
+.pressnav{width:100%;gap:5px;font-size:14px}
+.pressnav a:last-child{font-size:14px;padding:9px 14px}
+.lead{padding:4%}
+.files span{font-size:14px}
+}
+@media(max-width:720px){
+.pressnav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:0;font-size:13px}
+.pressnav a:nth-child(3){grid-column:span 2}
+.pressnav a:last-child{padding:7px}
+.presslogo{width:180px}
+.pressbar{padding-bottom:5px!important}
+.coverline{font-size:9px;letter-spacing:1px}
+.coverline b{display:none}
+.lead{display:block;padding:24px 5% 16px;text-align:center}
+#cover h1{font-size:13.3vw}
+.introtext p{margin:22px auto 14px;font-size:16px}
+.files,.goods{grid-template-columns:1fr;gap:32px}
+.files{padding-top:40px;gap:28px}
+.files a{padding:11px 5%}
+.files a:before{height:14px}
+.files strong{margin:4px 0 0}
+.files span{display:none}
+body #colophon{font-size:12px;gap:12px}
+#colophon b{font-size:18px}
+.game-tabs button{font-size:12px;padding:10px}
+}
+@media(max-width:430px){.coverline span:first-child{display:none}.coverline{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.files a{transition:none}}
+#route .community-programme h2,#route .puzzle-head h2,#route .clue-list h3{font-family:Fraunces;font-weight:700}
+#route .published-card h3{font-size:clamp(24px,2.5vw,36px);text-wrap:balance}
+#route .published-card{min-width:0}
+#route .published-card img{object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+#route:not([hidden]){animation:openPage .26s ease-out}
+@keyframes openPage{from{opacity:.4;transform:translateY(7px)}}
+}
+#route #published-archive{grid-template-columns:repeat(2,minmax(0,1fr))}
+#route #published-archive .published-card{display:block;padding:clamp(18px,2vw,32px)}
+#route #published-archive .published-card>:first-child{display:block;width:110px;height:110px;aspect-ratio:auto;margin:0 0 14px;object-position:left}
+#route #published-archive .published-card:nth-child(2){background:#e3e9b9}
+#route #published-archive .published-card:nth-child(3){background:#fbe3a8}
+@media(max-width:660px){#route #published-archive{grid-template-columns:minmax(0,1fr)}}
