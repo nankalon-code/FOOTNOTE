@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Footnote is an independent media and culture publication and a community open to everyone."><title>Footnote — Independent magazine & community</title><link rel="stylesheet" href="style.css?v=room39"><link rel="stylesheet" href="fixes/Footnote_Fixes.css"><link rel="stylesheet" href="press.css?v=room39"><script defer src="content.js?v=room39"></script><script defer src="puzzles.js?v=room39"></script><script defer src="app.js?v=room39"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Footnote is an independent media and culture publication and a community open to everyone."><title>Footnote — Independent magazine & community</title><link rel="stylesheet" href="style.css?v=v3a"><link rel="stylesheet" href="fixes/Footnote_Fixes.css"><link rel="stylesheet" href="press.css?v=v3a"><script defer src="content.js?v=v3a"></script><script defer src="puzzles.js?v=v3a"></script><script defer src="app.js?v=v3a"></script><link rel="stylesheet" href="sketch.css?v=3"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="pressbar" role="banner">
 <a class="presslogo" href="#home" aria-label="Footnote home"><svg class="wordmark" viewBox="320 0 880 256" role="img" aria-label="Footnote — original collage wordmark"><defs><filter id="remove-pale-yellow" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -13 -13 0 0 25.25"/></filter></defs><image href="assets/logo.png" x="0" y="0" width="1512" height="256" filter="url(#remove-pale-yellow)"/></svg></a>
@@ -8,6 +8,28 @@
 </div></div>
 <main id="main"><svg class="room-defs" width="0" height="0" aria-hidden="true">
 <defs>
+<filter id="pencil" x="-6%" y="-10%" width="112%" height="120%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".068" numOctaves="3" result="rough"/>
+<feDisplacementMap in="SourceGraphic" in2="rough" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<pattern id="shade" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M0 6L6 0" stroke="#563b4b" stroke-width="1" opacity=".35"/></pattern>
+<g id="spark"><path d="M0-18Q1-1 14 0Q1 2 0 18Q-1 2-13 0Q-1-2 0-18Z" fill="#ffda6f"/></g>
+<g id="flower"><path d="M-4-7C-19-38 18-36 6-8C27-34 37-1 10-2C40 3 19 30 6 7C17 38-18 35-4 8C-22 32-39 4-10 1C-40-4-20-30-4-7Z"/><circle r="8" fill="#ffcb66"/></g>
+<g id="camera">
+<rect x="6" y="23" width="148" height="94" rx="12" fill="#b8c9da"/>
+<path d="M7 48H153V99H7Z" fill="#52647e"/><path d="M49 23l10-16h43l9 16M17 21V12h20v9M120 34h22v8h-22Z" fill="#fff1d8"/>
+<circle cx="79" cy="71" r="40" fill="#f6e8d7"/><circle cx="79" cy="71" r="31" fill="#799bb2"/><circle cx="79" cy="71" r="23" fill="#3b3847"/>
+<path d="M63 70q1-12 13-14" fill="none" stroke="#fef3da" stroke-width="5"/><circle cx="90" cy="80" r="4" fill="white"/><circle cx="23" cy="36" r="5" fill="#df655a"/>
+</g>
+<g id="novel">
+<path d="M4 24Q39 5 80 29Q119 6 156 25L159 109Q120 95 80 117Q44 96 1 108Z" fill="#db8288"/>
+<path d="M9 13Q44 2 80 24Q116 3 151 13L153 98Q116 87 80 109Q43 89 7 98Z" fill="#fff7df"/>
+<path d="M80 24v85M21 32q19-5 46 7M21 44q21-4 45 7M20 57q21-4 45 8M19 70q19-4 34 3M92 40q24-12 47-9M92 52q24-12 47-9M92 64q23-12 47-9M92 77q23-12 47-9" stroke-width="1.8" fill="none"/>
+</g>
+<g id="snip"><path d="M48 83L140 12Q136 35 63 93M61 85L40 3Q27 27 47 93" fill="#9ab6c7"/><g fill="none" stroke="#aa454d" stroke-width="9"><ellipse cx="31" cy="99" rx="21" ry="15" transform="rotate(-33 31 99)"/><ellipse cx="69" cy="102" rx="15" ry="19" transform="rotate(-23 69 102)"/></g><circle cx="51" cy="78" r="5" fill="#efc469"/></g>
+<g id="mail"><path d="M6 19h148v88H6Z" fill="#ffedc2"/><path d="M6 107l74-54 74 54M6 19l74 57 74-57" fill="#fbde9a"/><path d="M81 83C42 58 76 48 81 63C90 44 120 64 81 83" fill="#be535e"/></g>
+<g id="pad"><rect x="5" y="10" width="150" height="105" rx="20" fill="#a8c7ad"/><rect x="19" y="20" width="122" height="48" rx="5" fill="#46585a"/><use href="#spark" transform="translate(80 44) scale(.8)"/><path d="M27 90h25m-12-12v24" stroke-width="8"/><circle cx="113" cy="95" r="8" fill="#f2c856"/><circle cx="136" cy="84" r="8" fill="#d46a74"/></g>
+</defs><defs>
 <g id="mobile" stroke="#563744" stroke-width="1.65" stroke-linejoin="round">
 <path d="M14 0v52M70 0v102M139 0v38M202 0v86M262 0v32M14 0Q68 69 139 0Q202 56 262 0" fill="none"/>
 <path fill="#ffd465" d="M14 43l6 15 15 3-12 9 2 17-12-10-15 8 5-16-10-12 15 1Z"/>
@@ -19,30 +41,76 @@
 <g fill="#a84256"><circle cx="70" cy="62" r="4"/><circle cx="139" cy="22" r="3"/><circle cx="202" cy="64" r="3"/></g>
 </g></defs></svg><div id="home" class="view">
 <section class="curiosity-collage" id="cover">
-<div class="coverline"><span>VOL. 01 &nbsp; / &nbsp; WEB EDITION</span><b>✶</b><span>INDEPENDENT MAGAZINE &amp; COMMUNITY</span></div>
+<div class="coverline"><span>VOL. 01 &nbsp; / &nbsp; THE SKETCHBOOK</span><b>✶</b><span>INDEPENDENT MAGAZINE &amp; COMMUNITY</span></div>
 <div class="lead"><span class="scribble" aria-hidden="true">✧</span>
 <h1>Curiosity has<br><em>no genre.</em></h1>
 <div class="introtext">
-<p>Footnote is a magazine and community for people who want to know a little about everything. We follow a loose thread on a jacket into design, labour and the politics of what we wear.</p>
+<p>Footnote is a magazine and community for people who want to know a little about everything. This week, a loose thread on a jacket leads us into design, labour and the politics of what we wear.</p>
 <a href="#repair-essay">Read the cover story &nbsp; →</a>
 </div></div>
-  <div class="curiosity-frieze-frame"><img class="curiosity-frieze" src="assets/curiosity-frieze.webp" decoding="async" width="2172" height="724"
-    alt="A cut-paper collage of retro tech, books, fashion portraits and pop-culture objects" fetchpriority="high">
-<span class="frieze-lift" data-part="tech" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="tech" aria-label="Lift: Computer and circuit board"></button>
-<span class="frieze-lift" data-part="books" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="books" aria-label="Lift: Books"></button>
-<span class="frieze-lift" data-part="fashion" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="fashion" aria-label="Lift: Model with red glasses"></button>
-<span class="frieze-lift" data-part="headphones" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="headphones" aria-label="Lift: Headphones"></button>
-<span class="frieze-lift" data-part="cassette" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="cassette" aria-label="Lift: Cassette player"></button>
-<span class="frieze-lift" data-part="game" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="game" aria-label="Lift: Handheld console"></button>
-<span class="frieze-lift" data-part="portrait" aria-hidden="true"></span>
-<button class="frieze-touch" type="button" data-part="portrait" aria-label="Lift: Model in a black jacket"></button></div>
+<svg class="studio" viewBox="0 0 1200 310" role="group" aria-label="Explore Footnote’s illustrated writing desk">
 
+<g class="drawing">
+<path d="M-5 244Q512 237 1206 246V318H-5Z" fill="#e8b185"/>
+<path d="M0 287q550-8 1210 0v30H-5Z" fill="#cd8868"/>
+<path d="M0 292H1200V314H0Z" fill="url(#shade)" stroke="none"/>
+<path d="M0 268l98 1m229 10h102m454-21h80m172 18h155M12 300h155m40 0h720m80 0h100" opacity=".6" stroke-width="1.6"/>
+<use href="#spark" x="202" y="85"/><use href="#spark" x="391" y="46"/><use href="#spark" x="764" y="41"/><use href="#spark" x="1150" y="119"/>
+<path d="M466 45q135 84 248-11" fill="none" stroke-width="2"/>
+<path d="M485 57l5 33 24-20M566 79l11 29 17-28M651 70l20 20 9-32" fill="#e89c9c"/>
+<path d="M524 72l9 24 19-18M607 79l16 25 15-29" fill="#ffd477"/>
+<a href="#about" aria-label="Desk lamp — About Footnote"><rect x="18" y="22" width="155" height="242" stroke="none" fill="transparent"/>
+<path d="M87 249L34 132 98 49l8 7-57 77 55 111Z" fill="#acc5af"/>
+<circle cx="41" cy="133" r="12" fill="#edb678"/><path d="M34 259q9-37 108-18l13 18Z" fill="#83ad95"/>
+<path d="M86 53Q68 30 100 22l14 18" fill="#f8ca6f"/>
+<path d="M80 111Q58 29 123 38Q148 43 171 64Z" fill="#da6970"/>
+<ellipse cx="126" cy="87" rx="52" ry="10" transform="rotate(-27 126 87)" fill="#ffe1a5"/>
+<path d="M108 98q21 34 36-18Z" fill="#ffeda2"/><path d="M108 120l-4 19m38-26 9 19m10-33 20 10M88 72q-2-15 14-21" fill="none"/>
+</a>
+<a href="#desks" aria-label="Computer — Explore the desks">
+<path d="M192 86l30-13 156 7q14 2 14 16l-3 125-28 19Z" fill="#7599ac"/>
+<path d="M192 86l30-13 156 7q14 2 14 16l-3 125-28 19Z" fill="url(#shade)"/>
+<rect x="178" y="85" width="190" height="155" rx="16" fill="#a4c6d7"/>
+<rect x="194" y="99" width="155" height="105" rx="15" fill="#384658"/>
+<path d="M211 119h28m-28 8h14" stroke="#e9f3df" stroke-width="3"/>
+<path d="M271 182l-34-34v-17h10v-9h16v9h16v-9h16v9h10v17Z" fill="#ff9fa8"/>
+<path d="M295 220h58" stroke-width="6"/><circle cx="200" cy="220" r="5" fill="#e67e77"/>
+<path d="M192 240h154l18 29H152Z" fill="#fff1ce"/><path d="M153 269h211v8H153Z" fill="#7290a2"/>
+<path d="M192 248h143m-156 9h163" stroke-dasharray="7 6" stroke-width="4"/>
+</a>
+<a href="#margins" aria-label="Stack of books — Who underlined this?">
+<path d="M419 234h294v37H423q-19-15-4-37" fill="#db797d"/><path d="M434 241h279v23H434Z" fill="#fff0d4"/>
+<path d="M447 234v-38l259 2q18 19 0 37Z" fill="#f4c260"/><path d="M447 202h236v26H447Z" fill="#fff9df"/>
+<path d="M432 194q-21-16 0-36l247 1v37Z" fill="#83a392"/>
+<path d="M448 166h231v24H448Z" fill="#fff6dc"/>
+<path d="M461 175l210-2m-209 9 155 1m-148 30h187m-193 7h89m-93 28h234m-212 8h120" stroke-width="1.5" opacity=".55"/>
+<path d="M596 214l-3 62 14-10 12 9 3-61Z" fill="#b84954"/>
+</a>
+<a href="#people" aria-label="Sleepy cat — Meet the community"><rect x="468" y="42" width="206" height="140" stroke="none" fill="transparent"/>
+<path d="M467 157C473 90 581 85 649 115Q714 150 641 160Z" fill="#f1a356"/>
+<path d="M594 105l10 21 9-17m13 2 8 19 5-14" fill="#bd6444"/>
+<path d="M478 137l-1-56 32 24q17-6 41 2l31-23-6 51q0 40-57 34-41 1-40-32" fill="#f5af65"/>
+<path d="M491 132q8 9 16 0m32 0q10 9 18 0m-37 7 5 4 5-5Zm5 5q-8 11-14 3m14-3q7 11 14 1m-49-3-30-7m29 13-23 3m89-8 33-5m-30 10 28 6" fill="none" stroke-width="2.4"/>
+<path d="M510 106l6 12 4-14m7 0 4 12 5-12" fill="#b76142"/>
+</a><g pointer-events="none"><path d="M648 145q62-15 70 31t-9 48q-23 9-21-14t-26-39" fill="#ee9e58"/>
+<path d="M686 180l29-9m-23 26 28-4" stroke="#a85a3d" stroke-width="7"/>
+</g>
+<a href="#social" aria-label="Tea and stories">
+<path d="M422 209q39-21 29 10t-30 21" stroke-width="11" fill="none"/>
+<path d="M347 193q2 72 38 72t43-72Z" fill="#f8db98"/><ellipse cx="387" cy="193" rx="41" ry="9" fill="#925849"/>
+<use href="#flower" transform="translate(387 228) scale(.62)" fill="#ffefe2"/>
+<path d="M388 177q-16-13 2-23t-1-25m19 46q14-11 2-23" fill="none" stroke-width="2"/>
+</a>
+<a href="#play" aria-label="Game console — Play a game"><use href="#pad" transform="translate(741 129) rotate(6) scale(1.14)"/></a>
+<a href="#frames" aria-label="Camera — Read the photography notebook"><use href="#camera" transform="translate(875 156) rotate(-6) scale(1.07)"/></a>
+<a href="#country" aria-label="Wildflowers — Country of the Month"><rect x="1008" y="7" width="159" height="150" stroke="none" fill="transparent"/>
+<path d="M1080 183Q1075 64 1122 31m-43 145Q1039 54 986 55m93 95Q1044 39 1056 26" stroke="#456355" stroke-width="4" fill="none"/>
+<path d="M1067 130Q992 129 986 96Q1025 92 1067 130M1080 150Q1101 80 1135 90Q1125 123 1080 150M1094 84Q1100 49 1087 37Q1071 53 1094 84" fill="#7d9d71"/>
+<use href="#flower" x="988" y="55" fill="#ef9298"/><use href="#flower" x="1056" y="34" fill="#fff5d7"/><use href="#flower" x="1122" y="37" fill="#e78185"/>
+<path d="M1040 153h73l-8 33q50 47 5 79h-68q-45-30 8-79Z" fill="#8fb9be"/>
+<path d="M1034 208q37 16 86 0m-93 17q42 18 102 0m-94 20q46 12 86-2" fill="none" stroke="#fdf1ce" stroke-width="6"/>
+</a>
+</g></svg>
 </section>
 <div class="files">
 <a href="#country"><small>01 / Country of the Month</small><strong>Japan</strong><span>Tea, ink and silk in Kyoto</span></a>

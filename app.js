@@ -1,7 +1,8 @@
 const q=s=>document.querySelector(s), country=CONFIG.countries[CONFIG.activeCountry];
 
 const storyCard=s=>`<a class="story" href="#story-${s.id}"><div class="story-art ${s.color}" data-art="${s.id}"><img src="assets/${s.id}.svg" alt=""></div><div class="story-text"><span class="eyebrow">${s.desk}</span><h3>${s.title}</h3><p>${s.desc}</p><b>Coming soon</b></div></a>`;
-const deskCards=()=>DESKS.map(([title,desc,symbol],i)=>`<a class="desk folder-desk" href="${i===3?'#story-policy':i===4?'#play':'#desk-'+i}"><div class="folder-visual" aria-hidden="true"><div class="folder-back"></div><div class="folder-insert"><span class="object-cutout obj-${["camera","book","scissors","newspaper","pieces"][i]}"></span></div><div class="folder-front"><span class="folder-index">FILE 0${i+1}</span><span class="folder-line"></span></div></div><div class="folder-detail"><h3>${title}</h3><p>${desc}</p></div></a>`).join('');
+const sketch=id=>`<svg class="ink-icon" viewBox="-5 -5 170 135" aria-hidden="true"><use href="#${id}"/></svg>`;
+const deskCards=()=>DESKS.map(([title,desc,symbol],i)=>`<a class="desk folder-desk" href="${i===3?'#story-policy':i===4?'#play':'#desk-'+i}"><div class="folder-visual" aria-hidden="true"><div class="folder-back"></div><div class="folder-insert">${sketch(["camera","novel","snip","mail","pad"][i])}</div><div class="folder-front"><span class="folder-index">FILE 0${i+1}</span><span class="folder-line"></span></div></div><div class="folder-detail"><h3>${title}</h3><p>${desc}</p></div></a>`).join('');
 const mobile='<svg class="hanging" viewBox="-10 0 296 157" aria-hidden="true"><use href="#mobile"/></svg>';
 const head=(label,title,desc)=>`<div class="pagehead">${mobile}<span class="eyebrow">${label}</span><h1>${title}</h1><p>${desc}</p></div>`;
 function render(){let path=location.hash.slice(1)||'home';document.body.dataset.page=path.split('-')[0];q('#home').hidden=path!=='home';q('#route').hidden=path==='home';document.querySelectorAll('.pressnav a').forEach(a=>a.hash==='#'+sectionFor(path)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));let html='';if(path==='shop'||path==='archive')html=shop();else if(path==='country')html=countryEdition();else if(path==='desks')html=head('THE EDITORIAL DESKS','The desks','Open a file to see what we’re working on.')+'<div class="desk-grid">'+deskCards()+'</div>';else if(path.startsWith('desk-')){let d=DESKS[Number(path.slice(5))];if(d){
@@ -113,7 +114,8 @@ function renderPublishedPosts(container, posts) {
       card.append(image);
     } else if (post.cutout) {
       const art = document.createElement('span');
-      art.className = 'post-cutout object-cutout obj-' + post.cutout;
+      art.className = 'post-cutout';
+      art.innerHTML=sketch({camera:'camera',book:'novel',scissors:'snip'}[post.cutout]);
       art.setAttribute('aria-hidden', 'true');
       card.append(art);
     }
@@ -199,41 +201,6 @@ function countryEdition() {
       <div class="story-grid">${STORIES.filter(story => story.id !== 'policy').map(storyCard).join('')}</div>
     </section>`;
 }
-
-function initDeskCollage() {
-  const collage = document.querySelector('.curiosity-collage');
-  if (!collage) return;
-  let touchTimer;
-  function lift(part) {
-    collage.querySelectorAll('.frieze-lift').forEach(layer => {
-      layer.classList.toggle('is-lifted', layer.dataset.part === part);
-    });
-  }
-  collage.querySelectorAll('.frieze-touch, [data-feature]').forEach(control => {
-    const part = control.dataset.part || control.dataset.feature;
-    const show = () => {
-      clearTimeout(touchTimer);
-      lift(part);
-    };
-    control.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') show();
-    });
-    control.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'touch' && !control.matches(':focus-visible')) lift();
-    });
-    control.addEventListener('focus', () => {
-      if (control.matches(':focus-visible')) show();
-    });
-    control.addEventListener('blur', () => lift());
-    if (control.classList.contains('frieze-touch')) {
-      control.addEventListener('click', () => {
-        show();
-        touchTimer = setTimeout(() => lift(), 700);
-      });
-    }
-  });
-}
-initDeskCollage();
 
 function footnoteBox(connection, label, destination) {
   return `<aside class="reader-footnote" aria-label="The Footnote">
