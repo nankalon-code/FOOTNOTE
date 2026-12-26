@@ -1,30 +1,5 @@
 // Change activeCountry and add a country entry to rotate the theme.
 const CONFIG = {activeCountry:'japan', instagramUrl:'', shopUrl:'', countries:{japan:{name:'Japan',script:'日本',title:'Curiosity<br>has no<br><em>genre</em>',intro:'A world of ideas, culture, sound, art and the things in between. Our first editorial lens: Japan.',colors:{accent:'#40566b',blue:'#a4b6c0',olive:'#87949a',paper:'#f6eded',sakura:'#c7d0d1',petal:'#e2e5e2'}}}};
-const STORIES=[
-{id:'culture',desk:'CULTURE & TRADITION',title:'The art of noticing',desc:'An editorial exploration of daily rituals, spaces and the meaning of attention.',symbol:'花',color:'blue',prompt:'How do ordinary objects and repeated gestures carry meaning? This concept invites an exploration of specific traditions without treating a diverse country as a single aesthetic.'},
-{id:'history',desk:'HISTORY',title:'Between past and present',desc:'A possible journey through the layers of memory in Japanese cities.',symbol:'時',color:'olive',prompt:'A future piece could look at one neighbourhood at a time, comparing archival sources, architecture and the experiences of people who live there.'},
-{id:'food',desk:'FOOD',title:'At the table',desc:'From everyday meals to the stories ingredients can tell.',symbol:'食',color:'red',prompt:'What can a meal reveal about place, season, labour and migration? We would approach the topic through carefully sourced regional examples.'},
-{id:'sound',desk:'SOUND',title:'Listen a little closer',desc:'A planned feature on soundscapes, music and the spaces between them.',symbol:'音',color:'blue',prompt:'A future audio-led feature could investigate the sounds of one place and the people who create its musical culture.'},
-{id:'policy',desk:'POLITICS & POLICY',title:'Power, people & the everyday',desc:'Ideas for informed coverage of public institutions and collective decisions.',symbol:'政',color:'red',prompt:'This desk will prioritise primary documents, verifiable evidence, multiple perspectives and clearly distinguished analysis. No current political claims are presented in this sample.'}];
-const DESKS=[['Science & tech','How things work, and what they change.',''],['Philosophy & literature','Questions worth sitting with.',''],['Fashion & art','The world through creative eyes.',''],['Politics & policy','The decisions that shape shared life.',''],['Playground','A little room to think and play.','']];
-const SOCIAL=[['REEL','A minute of curiosity','Short video explainers on the theme.'],['CAROUSEL','The little details','Visual stories and editorial notes.'],['STORY','Ask Footnote','Questions, polls and reader participation.']];
-
-// Add real, permission-cleared profiles when they are confirmed.
-// Example shape: {name:"",role:"",category:"featured" or "collaborator",bio:"",image:"assets/...",link:""}
-const PEOPLE=[];
-
-// Add confirmed public posts here, newest first.
-// Each entry has title, format, description and url. Optional: image (approved local asset) and date (YYYY-MM-DD).
-const PUBLISHED_POSTS = [
-  {
-    title: 'The art of slowing down',
-    format: 'Japan edition · 8 illustrated pages',
-    description: 'Tea, calligraphy and textiles tell a story of Kyoto through the care that goes into everyday things.',
-    image: 'assets/japan-edition/page-1.webp',
-    url: '#japan-edition'
-  }
-];
-
 const JAPAN_EDITION_PAGES = [
   ['Japan edition', 'The art of slowing down. Three traditions that tell the story of Kyoto.'],
   ['Chadō', 'All this for a cup of tea? Tea-drinking customs travelled to Japan from China.'],
@@ -35,3 +10,26 @@ const JAPAN_EDITION_PAGES = [
   ['Kimono construction', 'One timeless garment. A traditional kimono is assembled from straight panels cut from a bolt of fabric.'],
   ['Closing thought', 'Not everything needs to be rushed. Three different traditions, each finding beauty in the care we give to everyday things.']
 ];
+
+const japanFeatures = [
+  {id:'edition',title:'The art of slowing down',label:'Kyoto',credit:'Footnote · Field notes',intro:'Three traditions that tell the story of Kyoto.',pages:JAPAN_EDITION_PAGES.map(page=>page[0])}
+];
+const coverLine='Footnote is an independent magazine in the making. We tell stories about art, style and everyday life through photographs, interviews and games.';
+const photoStudy={
+  id:'awning',title:'Under the red awning',desk:'Photo notebook',art:'camera',
+  desc:'One corner, three small clues. What gives a street its personality?',
+  caption:'A sunlit street corner with a red awning, a bicycle and a crossing.',
+  published:true,street:true,pins:[[29,48],[17,79],[48,28]],author:'Footnote',
+  body:[
+    'Cover the left half of the photograph with your hand. There’s still a perfectly good street here. A row of windows, a few walkers, a tangle of wires going somewhere. Now take your hand away. Suddenly there’s a place to meet.',
+    '## A roof for two',
+    'The red awning sticks out just far enough to make a little room on the pavement. Stand under it in the rain and you’d have to decide whether to shuffle over for a stranger. Try arranging to meet someone here. Would you even bother with the street number?',
+    '## The accidental garden',
+    'The pots have escaped the shop. One is almost in the road. Between them and the bicycle there’s barely a straight line left to walk, which might be why this feels like the front of somebody’s house. The plants have turned a public corner into a doorstep.',
+    '> How far does a room extend beyond its walls?',
+    '## A second crossing',
+    'Start at the white stripes and let your eyes travel up. Another set of lines crosses the street overhead. The cables sag a little between buildings, like the lines in a notebook after the paper gets wet.',
+    '~ Your turn. Take two pictures of the same place, one with its most colourful detail and one without. Give each a different address.'
+  ]
+};
+if(typeof module!=='undefined')module.exports={japanFeatures,coverLine,photoStudy};

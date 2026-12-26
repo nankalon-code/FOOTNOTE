@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: footnote-studio
+    runtime: node
+    branch: review/editorial
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: node --check server.cjs && node --check members.cjs
+    startCommand: node server.cjs
+    healthCheckPath: /health
+    disk:
+      name: footnote-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: FOOTNOTE_DATA
+        value: /var/data
+      - key: FOOTNOTE_STUDIO_KEY
+        sync: false

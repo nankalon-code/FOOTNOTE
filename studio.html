@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footnote · Local studio</title>
+<style>
+@font-face{font-family:DM;src:url('assets/fonts/dm-sans-400.ttf')}
+body{margin:0 auto;padding:24px;max-width:850px;background:#f5f8ff;color:#19172d;font:17px/1.5 DM,Arial,sans-serif}
+h1{font:italic bold 45px Georgia;margin:10px 0}h2{font:700 26px Georgia}
+a{color:#1937b4}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+button,input,select,textarea{font:inherit;padding:10px 14px;border:1px solid #25213a;background:#fff;color:inherit}
+input,textarea,select{display:block;margin:6px 0 16px;width:100%;box-sizing:border-box}
+button{border-radius:24px;cursor:pointer}button:hover,[aria-pressed=true],button[type=submit]{background:#263dbe;color:white}
+button:disabled{opacity:.5}article{margin:20px 0;padding:15px;border-top:1px solid}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#status{background:#ffd4e9;padding:10px}textarea{resize:vertical}small{display:block}
+#canvas{position:relative;max-width:640px;margin:10px auto}
+#canvas img{width:100%;display:block;cursor:crosshair}
+#canvas span{position:absolute;translate:-50% -50%;background:#e1ff54;border-radius:50%;padding:3px 10px;pointer-events:none}
+input[type=checkbox]{display:inline;width:auto;accent-color:#262193}
+[hidden]{display:none!important}</style><script defer src="studio.js"></script></head><body>
+<a href="/" target="_blank" rel="noopener">View Footnote ↗</a>
+<h1>Footnote studio</h1>
+<small>Refresh Footnote after saving to see your changes.</small>
+<button id="lock" hidden>Lock Studio</button><nav hidden><button data-view="issue">Homepage & issue</button><button data-view="story">Stories & collaborations</button><button data-view="project">Japan credits</button><button data-view="product">Product drafts</button><button data-view="reader">Reader inbox</button></nav>
+<p id="status" role="status">Opening the editor…</p><main></main>
+</body></html>

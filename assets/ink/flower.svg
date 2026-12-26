@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+<defs><filter id="pen" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".105" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="h" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path stroke="#211932" stroke-width="1.6" d="M1 0V6"/></pattern></defs>
+<g stroke="#221932" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf7" filter="url(#pen)">
+<path d="M95 81q24 35-3 78m9-26Q55 132 47 97q36-6 54 36m4-9q6-33 52-35-8 31-52 35" fill="#d5f550"/><path d="M100 131l-37-24m45 15 35-24" fill="none"/>
+<path fill="#ff649b" d="M75 39C52 2 112-4 109 38c24-47 64-4 24 16 52-7 38 49-6 24 33 37-21 59-27 14-23 47-60 6-27-17C25 97 18 43 65 52 27 26 61 11 75 39z"/>
+<circle cx="96" cy="62" r="26" fill="#ffdb48"/><path fill="none" d="M85 54l1 5m17-5v5m-20 8q12 16 25-2M32 28l-11-9m4 20-14-2m162 19 12-4m-11 13 10 4" /></g></svg>

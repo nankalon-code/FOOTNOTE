@@ -1,0 +1,12 @@
+.DS_Store
+.env*
+*.sqlite*
+*.db
+.footnote-local/
+Open studio.html
+key
+drafts.cjs
+local-projects.cjs
+assets/japan-edition/harajuku/
+assets/japan-edition/elsewhere/
+node_modules/

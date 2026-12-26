@@ -1,0 +1,186 @@
+/* The original spreads stay in place. Keep the print treatments separate. */
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('../assets/fonts/archivo-black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../assets/fonts/bodoni-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --cover-type: 'Archivo Black', 'DM Sans', sans-serif;
+  --fashion-type: 'Bodoni Moda', Georgia, serif;
+  --copy-type: 'DM Sans', Arial, sans-serif;
+  --punch: #bb225a;
+  --lemon: #fff08a;
+}
+.imported-masthead > .topline {background:#fff8eb;color:#231f1e}
+.imported-masthead > .topline span:last-child {color:#992044}
+.imported-masthead > .brand .wordmark {filter:drop-shadow(1px 3px 0 #fff) drop-shadow(1px 3px 2px #43201427)}
+.imported-masthead > nav {align-items:stretch}
+.imported-masthead > nav a {align-self:stretch;font-family:var(--copy-type)}
+.imported-masthead > nav a:nth-child(3n+2) {background:#ffc5dc}
+.imported-masthead > nav a:nth-child(3n+3) {background:#e0ecaf}
+.imported-masthead > nav a[aria-current] {background:#812944}
+.imported-masthead > nav a:focus-visible {outline:3px solid #2145a9;outline-offset:-3px}
+.imported-masthead, .imported-front, .magazine-spread, .curiosity-file {
+  box-shadow: 0 4px 9px #42241d18;
+}
+
+/* A newsstand headline and a narrow italic, keeping the cut-paper cover. */
+.imported-front {
+  background:linear-gradient(102deg,#fff9ec 48%,#fff2df 90%);
+  border:1px solid #bdaa9a;
+}
+.imported-front .front-copy h1 {
+  font:900 min(19cqw,112px)/.97 var(--cover-type);
+  letter-spacing:-.028em;
+  margin: .18em 0 .24em;
+}
+.imported-front .front-copy h1 em {
+  font:italic 700 min(18cqw,106px)/1.12 var(--fashion-type);
+  letter-spacing:-.045em;
+  color:var(--punch);
+}
+.imported-front .front-copy > .eyebrow,
+.magazine-heading .eyebrow, .curiosity-file-heading .eyebrow {
+  display:inline-block;
+  color:#231e1e;
+  padding:4px 8px;
+  font:700 11px/1.3 var(--copy-type);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  background:linear-gradient(179deg,transparent 5%, var(--lemon) 6% 93%,transparent 94%);
+  transform:rotate(-1deg);
+}
+.imported-front .front-copy > p:not(.front-aside) {
+  max-width:40ch;
+  font:400 clamp(16px,1.37vw,20px)/1.48 var(--copy-type);
+  text-wrap:pretty;
+}
+.imported-front .front-copy .front-aside,
+.imported-front .hero-note b {
+  font-family:var(--fashion-type);
+  font-style:italic;
+  font-weight:700;
+  letter-spacing:-.025em;
+}
+.imported-front .front-copy .front-aside {
+  font-size:clamp(20px,1.9vw,28px);
+  line-height:1.3;
+  margin-top:1.3em;
+  text-decoration-thickness:1px;
+}
+.imported-front .hero-note {background:#ffc5d7}
+.imported-front .hero-tape {background:repeating-linear-gradient(90deg,#fac649b8 0 5px,#ffe287ad 5px 9px)}
+.imported-front .hero-blue {background:repeating-linear-gradient(-4deg,#c32d4e 0 21px,#ff7960 21px 39px)}
+.imported-front .front-links .button {background:#ad1d49}
+.imported-front .front-links .button:hover {background:#24201d}
+
+/* Running heads, marked-up captions and numbered photographs. */
+#home .curiosity-collage-heading h2,
+#home .magazine-intro h2, #home .magazine-posts h2,
+#home .curiosity-file-heading h2, #home .sectionhead h2,
+#route .puzzle-head h2, #route .people-group-heading h2 {
+  font-family:var(--cover-type);
+  font-weight:900;
+  font-style:normal;
+  letter-spacing:-.035em;
+  line-height:1;
+}
+#home .curiosity-file-heading h2 em, #home .magazine-heading h2,
+#home .people-teaser h2, #home .social-band h2,
+#home .published-card h3, #route .published-card h3,
+#route .pagehead h1, #route .about-paper h2, #route .edition-reader h1 {
+  font-family:var(--fashion-type);
+  font-weight:700;
+  font-style:italic;
+  line-height:1.09;
+  letter-spacing:-.045em;
+  overflow-wrap:break-word;
+}
+#home .magazine-heading h2, #home .curiosity-file-heading h2 em {color:var(--punch)}
+#home .magazine-spread {background:#fffcf4}
+#home .magazine-intro p, .published-card p, #home .curiosity-clipping p,
+#home .story p, #route .about-paper p, #route .pagehead p {
+  font-family:var(--copy-type);
+  line-height:1.5;
+}
+#home .magazine-fact {
+  background:#ffdfeb;
+  border-left:4px solid var(--punch);
+  padding:16px 20px;
+  transform:rotate(1deg);
+}
+#home .magazine-posts .published-card:has(img), #route #published-archive .published-card:has(img) {
+  background:linear-gradient(102deg,#fddeea 0 33%,#ffeff5 33% 34%,#fff8ef 34%);
+}
+.published-card:has(img) > img {transform:rotate(-3deg);box-shadow:3px 6px 8px #623f4736}
+#home .story-grid {counter-reset:plate}
+#home #stories .story {counter-increment:plate}
+#home #stories .story .story-art[data-art]::before {
+  content:counter(plate,decimal-leading-zero);
+  position:absolute;
+  display:grid;place-items:center;
+  inset:14px auto auto 14px;
+  background:#201e1c;color:white;
+  border:2px solid #fff;
+  width:42px;height:42px;
+  border-radius:50%;
+  font:italic 700 19px/1 var(--fashion-type);
+  opacity:1;
+  transform:rotate(-6deg);
+}
+#home #stories .story .story-text .eyebrow {
+  background:var(--lemon);
+  box-decoration-break:clone;
+  color:#231e1e;
+  padding:2px 5px;
+  display:inline;
+}
+#route .collage-index .object-map .object-link .object-caption {
+  font-family:var(--copy-type);
+  letter-spacing:-.03em;
+  line-height:1.12;
+}
+#route .collage-index .object-map .index-fragment-photo {
+  min-height:0;
+  max-height:100%;
+  aspect-ratio:auto;
+}
+@media(min-width:761px) {
+  #route .collage-index .object-map .object-link {
+    grid-template-rows:18px minmax(0,1fr) auto;
+    row-gap:10px;
+  }
+  #route .collage-index .object-map .index-fragment {grid-template-rows:minmax(0,1fr)}
+  #route .collage-index .index-fragment .index-fragment-photo {height:90%;max-height:12vw}
+}
+@media(max-width:760px) {
+  #route .collage-index .object-map .index-fragment-photo {aspect-ratio:1.22}
+  .imported-front .front-copy h1 {font-size:min(20cqw,88px)}
+  .imported-front .front-copy h1 em {font-size:min(18.2cqw,84px)}
+  .imported-front .front-copy .front-aside {margin-top:20px}
+  #home .magazine-posts .published-card:has(img), #route #published-archive .published-card:has(img) {
+    background:linear-gradient(174deg,#fddeea 0 46%, #fff8ef 46%);
+  }
+}
+
+/* Keep captions and rotated prints clear of the copy at intermediate widths. */
+.postcard-copy, .collage-index .object-index-intro {container-type:inline-size;min-width:0}
+.postcard-copy #postcard-title {font-size:min(19cqw, 6vw, 92px);line-height:1.02}
+@media(max-width:760px) {
+  .postcard-copy #postcard-title {font-size:min(18cqw,58px)}
+  #route .collage-index .object-index-intro h2 {font-size:min(18cqw,54px)}
+}
+@media(max-width:365px) {
+  .imported-front .front-collage {margin-bottom:18px}
+  .imported-front .hero-caption {bottom:-25px}
+  .imported-front .hero-note {width:47%;padding:11px}
+  .imported-front .hero-note b {font-size:24px}
+}

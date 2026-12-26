@@ -27,29 +27,29 @@
 /* Keep existing mobile puzzle shapes, type, tape, colours and rotations.
    Let each row accommodate the tallest caption, with clearance for photo tilt. */
 @media(max-width: 760px){
- #home .collage-index .object-map {
+ #route .collage-index .object-map {
    aspect-ratio:auto !important;
    height:auto !important;
    grid-template-rows:repeat(3,1fr) !important;
  }
- #home .collage-index .object-map .object-link {
+ #route .collage-index .object-map .object-link {
    height:auto !important;
    aspect-ratio:auto !important;
    grid-template-rows:auto auto 1fr !important;
    align-items:start !important;
    min-width:0;
  }
- #home .collage-index .object-link .index-fragment {
+ #route .collage-index .object-link .index-fragment {
    height:auto !important;
    grid-template-rows:auto !important;
    margin-block:6px 9px !important;
  }
- #home .collage-index .object-link .index-fragment-photo {
+ #route .collage-index .object-link .index-fragment-photo {
    height:auto !important;
    width:83% !important;
    aspect-ratio:1.22 !important;
  }
- #home .collage-index .object-link .index-title-block {
+ #route .collage-index .object-link .index-title-block {
    height:auto !important;
    align-self:start !important;
    min-width:0;

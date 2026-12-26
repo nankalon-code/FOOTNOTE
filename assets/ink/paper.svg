@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+<defs><filter id="pen" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".105" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="h" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path stroke="#211932" stroke-width="1.6" d="M1 0V6"/></pattern></defs>
+<g stroke="#221932" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf7" filter="url(#pen)">
+<path d="M26 135l150 6m-139 2 98 5M50 37l-8-18m19 14 2-19m95 29 14-16" fill="none"/>
+<path fill="#ff649b" d="M32 41l129 6-6 48H37z"/><path fill="url(#h)" d="M37 46l121 5-1 36-118-2z"/>
+<path d="M32 61l129 6M34 78l125 5M42 46l1 83m110-78-5 82" fill="none" stroke-width="6"/>
+<path fill="#4564e6" d="M21 96l153 5-1 14-151-6z"/><path fill="#d5f550" d="M37 87l122 3 16 11-155-5z"/>
+<path d="M27 110l-3 24m144-19 2 21M71 90l10 8m40-8 8 8"/>
+<path fill="white" d="M82 51l42-5 10 44-48 1-9-21z"/><path d="M82 52l9 19-5 19m8-31 24-4m-21 9 21-4m-21 10 9-1m-8 6 8-1m-7 6 9-1m5-11 9-2 3 13-10 1z" stroke-width="2"/>
+<path d="M144 43q-6-24 12-27l-6 13q12-10 18-3-18 5-24 17z" fill="#ff649b"/></g></svg>
