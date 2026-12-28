@@ -322,6 +322,25 @@ if(q('#listen-timer'))q('#listen-timer').onclick=()=>{clearInterval(journalTimer
 }
 // Phone-friendly reading notes drawn from the supplied carousel pages.
 const readingNotes={
+  harajuku:[
+    'Would you choose the same outfit if nobody else could see you? Two looks from Harajuku open the question.',
+    'Look again at the skirt. Those orange swirls are instant noodles. In Harajuku, a familiar food becomes a pattern you can wear.',
+    'Decora builds an outfit layer by layer. Hair clips, toys and bright colours turn getting dressed into an exercise in collecting and arranging.',
+    'Lolita fashion brings Victorian silhouettes, lace and elaborate skirts into a contemporary Japanese street style. What happens when looking old-fashioned becomes a form of rebellion?',
+    'Water-resistant fabric, modular pockets and adjustable shapes give techwear its distinctive silhouette. Each detail has a job to do.',
+    'Clothes can signal who we are, who we want to become and where we feel at home. How much of your own outfit did you choose for someone else?',
+    'Imagine a garment that could adapt as you moved. Where would you draw the line between fashion and technology?'
+  ],
+  elsewhere:[
+    'Akash, founder of Elsewhere, tells Footnote about six objects and memories that connect Japan and India.',
+    'A friend wanted a slice of Japanese cheesecake. At Haneda, Akash found an entire cake in a shock-absorbing box, insulated and packed with ice. “Honestly, that cake travelled better than I did.”',
+    'A wooden box from Hakone had almost invisible seams and no obvious way in. Its handmade pattern hid a sequence of ten moves. A friend called at two in the morning to announce that he had opened it.',
+    'Manga came first. At fourteen or fifteen, Akash was already following stories from Japan. Years later in Tokyo, he recognised the same curiosity in himself as a shopper looking for surprising objects.',
+    'His mother wore a Kanjivaram sari to a dinner in Tokyo with his father’s colleagues. The vegetarian dish was brinjal in sugar water. Six-year-old Akash quietly moved it into a plate shared with his mother.',
+    'A flight, a train and a bus took the family to a ryokan outside Sapporo. Past the snow and the paper doors, a hot spring fed directly into the bath in their room.',
+    'For Ikeda-san, who had found the inn, Akash brought four varieties of Indian mango. His favourite is Kesar from Gujarat. One fruit could carry four different ideas of home.',
+    'What would you ask someone coming back from Japan to bring you?'
+  ],
   edition:JAPAN_EDITION_PAGES.map(page=>page[1])
 };
 function imagePath(item,n){return 'assets/japan-edition/'+(item.id==='edition'?'page-'+n+'.webp':item.id+'/'+n+'.png')}

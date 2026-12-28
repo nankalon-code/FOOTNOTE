@@ -7,7 +7,7 @@ Open the private shortcut in `../.footnote-local/Open studio.html`. Keep that di
 
 - Homepage & issue edits the introduction and founders’ note immediately on save. Attach a PDF up to 16 MB, then tick Publish and save to offer a download. Replacing the PDF hides it until you publish again. One issue PDF is supported at a time. Keep copies of earlier issues elsewhere.
 - Stories & collaborations manages the photo notebook, long reads, collaborators and credits. Choose Add new to start a draft. Use blank lines between paragraphs. Start a paragraph with ## and a space for headings, > for pull quotes or ~ for a margin note. Add a photograph up to 3 MB and include a description and credit. Tap the image to place up to three numbered links to the first three headings. Pins near the right edge move the headline below the photo. Save with Publish ticked to show a story in Projects. The newest created published story appears on Home. Untick Publish and save to withdraw. Dates are labels, without scheduling.
-- Japan credits changes project titles, credits and introductions. The Kyoto artwork and text summaries are bundled. Other local project files are excluded from Git. Local collaboration artwork requires clearance before release.
+- Japan credits changes project titles, credits and introductions. Harajuku, Elsewhere and Kyoto artwork and reading notes are bundled with the site.
 - Reader inbox lets you review and withdraw letters. Product drafts stay private. No checkout is active.
 
 Refresh the reader page after editing. The sample notebook and initial project content ship in the source. With no local server, the static preview has no submission, sign-in or publishing features.

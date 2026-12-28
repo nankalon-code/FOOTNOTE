@@ -11,7 +11,6 @@ const {PUBLICATION,FEATURES,CATALOG}=localFile('drafts.cjs')?require('./drafts.c
     note:'We started Footnote for the conversations that happen after someone says “one more thing.”',lead:'awning'},
   FEATURES:[],CATALOG:[]
 };
-const extraProjects=localFile('local-projects.cjs')?require('./local-projects.cjs'):[];
 const port = Number(process.env.PORT || 4188);
 const origin=hosted?new URL(process.env.FOOTNOTE_ORIGIN||process.env.RENDER_EXTERNAL_URL).origin:'http://127.0.0.1:'+port;
 const host=new URL(origin).host;
@@ -35,7 +34,6 @@ db.exec(`
 `);
 const seed = db.prepare('INSERT OR IGNORE INTO content VALUES(?,?,?)');
 const {japanFeatures,coverLine,photoStudy}=require('./content.js');
-japanFeatures.unshift(...extraProjects);
 seed.run('story',photoStudy.id,JSON.stringify(photoStudy));
 for(const {id,title,intro,credit} of japanFeatures)
   seed.run('project',id,JSON.stringify({id,title,intro,credit}));
@@ -51,7 +49,7 @@ function data(editor) {
   const projects=japanFeatures.map(p=>records.find(i=>i.id===p.id));
   issue.coverLine ??=coverLine;
   const stories=list('story');
-  if(!editor)return {extraProjects,readers,note:issue.note,coverLine:issue.coverLine,projects,
+  if(!editor)return {readers,note:issue.note,coverLine:issue.coverLine,projects,
     stories:stories.filter(s=>s.published===true).reverse(),
     magazine:issue.pdf && issue.published?{title:issue.title,number:issue.number,intro:issue.intro}:null};
   return {issue, projects, stories, products:list('product'), readers};
@@ -180,7 +178,6 @@ const server = http.createServer(async (req,res)=>{
     if(hosted)validate(req.headers['x-forwarded-proto']==='https',403);
     const url = new URL(req.url,origin);
     const route=url.pathname==='/'?'/index.html':url.pathname;
-    if(hosted && /^\/assets\/japan-edition\/[^/]+\//.test(route))validate(false,404);
     const editor=route.startsWith('/api/editor');
     if(editor) validate(req.headers.authorization==='Bearer '+key,403);
     if(req.method==='GET' || req.method==='HEAD'){

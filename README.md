@@ -40,7 +40,7 @@ Render supplies PORT and RENDER_EXTERNAL_URL. The app expects the selected Host 
 
 ## What moves online
 
-GitHub carries code and bundled sample content. Your Mac and hosted service have separate databases. For a clean launch, enter approved material in hosted Studio. Existing edits, passwords, local-only collaboration artwork and PDFs do not sync automatically. Never put a database in Git. Do not copy a preview database containing private drafts or test users to a public service. The sample photo notebook is visible on first start. You can withdraw it in Studio. Changes saved to hosted Studio require a reader refresh, not a Git push.
+GitHub carries code and bundled sample content. Your Mac and hosted service have separate databases. For a clean launch, enter approved material in hosted Studio. The Harajuku, Elsewhere and Kyoto pages ship with the site. Existing Studio edits, passwords and PDFs do not sync automatically. Never put a database in Git. Do not copy a preview database containing private drafts or test users to a public service. The sample photo notebook is visible on first start. You can withdraw it in Studio. Changes saved to hosted Studio require a reader refresh, not a Git push.
 
 ## Before inviting readers
 

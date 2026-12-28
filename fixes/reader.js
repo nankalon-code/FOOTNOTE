@@ -116,11 +116,9 @@ function photoArticle(s){
     <div class="afterword"><a href="#archive">More stories ↗</a><a href="#readers">Write back ↗</a></div></article>`;
 }
 function applyEdition(){
-  japanFeatures.unshift(...(catalog.extraProjects||[]));
   for(const project of catalog.projects||[]){
     const item=japanFeatures.find(i=>i.id===project.id);
     if(!item)continue;
-    if(item.notes)readingNotes[item.id]=item.notes;
     for(const key of ['credit','title','intro'])item[key]=escapeText(project[key]);
   }
   const [lead,...rest]=japanFeatures;

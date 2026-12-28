@@ -12,6 +12,14 @@ const JAPAN_EDITION_PAGES = [
 ];
 
 const japanFeatures = [
+  {id:'harajuku', title:'Who do you dress for?', label:'Harajuku',
+   credit:'With @_imarebelle_ and @sasrtcpg',
+   intro:'Instant noodles on a skirt, a dozen hair clips and a jacket built like a toolkit. A walk through Tokyo street style, from Decora to techwear.',
+   pages:['Harajuku street style','The instant noodle skirt','Layering hair clips in Decora fashion','Ribbons and rebellion in Lolita fashion','The engineering of techwear','Getting dressed and personal identity','Beyond the circuit']},
+  {id:'elsewhere',title:'The things we carry',label:'Elsewhere',
+   credit:'Footnote × Elsewhere · In conversation with Akash',
+   intro:'What would you ask someone to bring back from Japan? Akash, founder of Elsewhere, takes us from an airport cheesecake to a gift of four mangoes.',
+   pages:['From Japan to India','Cheesecake from Haneda','The ten moves of a Hakone puzzle box','A love of manga','A Kanjivaram in Tokyo','A snowy inn in Hokkaido','Four mangoes for Ikeda-san','What would you bring back?']},
   {id:'edition',title:'The art of slowing down',label:'Kyoto',credit:'Footnote · Field notes',intro:'Three traditions that tell the story of Kyoto.',pages:JAPAN_EDITION_PAGES.map(page=>page[0])}
 ];
 const coverLine='Footnote is an independent magazine in the making. We tell stories about art, style and everyday life through photographs, interviews and games.';
