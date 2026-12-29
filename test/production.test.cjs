@@ -16,13 +16,13 @@ test('Postgres publishing, moderation and reader isolation',async t=>{
   const key=randomBytes(32).toString('hex');
   const api=handler(async()=>pool,{FOOTNOTE_STUDIO_KEY:key});
   const host='footnote.example';
-  let cookie='';
+  let cookie='',staff='';
   async function call(route,body,status=200,headers={}){
     const chunks=[];
     const req={method:body?'POST':'GET',url:'/api/'+route,query:{route},body,
-      headers:{host,origin:'https://'+host,'content-type':'application/json',cookie,
+      headers:{host,origin:'https://'+host,'content-type':'application/json',cookie:cookie+'; '+staff,
         authorization:'Bearer '+key,...headers}};
-    const res={statusCode:200,setHeader(k,v){if(k==='Set-Cookie')cookie=v.split(';')[0]},write:b=>chunks.push(b),end:b=>{if(b)chunks.push(Buffer.from(b))}};
+    const res={statusCode:200,setHeader(k,v){if(k==='Set-Cookie'){if(v.startsWith('__Host-footnote-staff='))staff=v.split(';')[0];else cookie=v.split(';')[0]}},write:b=>chunks.push(b),end:b=>{if(b)chunks.push(Buffer.from(b))}};
     await api(req,res);
     assert.equal(res.statusCode,status,route);
     const data=Buffer.concat(chunks);
@@ -30,6 +30,22 @@ test('Postgres publishing, moderation and reader isolation',async t=>{
   }
   await call('editor',null,403,{authorization:''});
   await call('member',{},403,{origin:'https://other.example'});
+  const owner={name:'publisher',password:randomUUID()};
+  await call('staff',{...owner,action:'owner',code:'invalid'},403);
+  await call('staff',{...owner,action:'owner',code:key});
+  await call('staff',{...owner,name:'another',action:'owner',code:key},409);
+  const editor={name:'editor1',password:randomUUID()};
+  const invite=await call('editor/team',{action:'invite',name:editor.name});
+  await call('staff',{action:'logout'});
+  await call('staff',{...editor,action:'activate',code:invite.code});
+  await call('staff',{...editor,action:'activate',code:invite.code},403);
+  await call('editor/team',null,403);
+  assert.equal((await call('editor')).staff.role,'editor');
+  const editorCookie=staff;
+  await call('staff',{...owner,action:'login'});
+  await call('editor/team',{action:'revoke',id:invite.editors[0].id});
+  await call('editor',null,403,{cookie:editorCookie});
+  await call('staff',{...editor,action:'login'},403);
   const site=await call('site');
   assert.equal(site.projects.length,3);
   assert.equal(site.stories.length,1);
@@ -57,7 +73,9 @@ test('Postgres publishing, moderation and reader isolation',async t=>{
   await call('editor/review',{id:1,approved:true});
   assert.equal((await call('site')).readers.length,1);
   const reader={name:'TestReader',zone:'Asia/Kolkata',password:randomUUID()};
+  await call('staff',{action:'logout'});
   await call('member',{...reader,action:'create'});
+  await call('editor',null,403);
   await call('member',{action:'save',item:'article-awning'});
   await call('member',{action:'read',item:'japan-harajuku'});
   await call('member',{action:'game',item:'picture'});

@@ -1,4 +1,5 @@
-const token=location.hostname==='127.0.0.1'?location.hash.slice(1):'';
+const local=location.hostname==='127.0.0.1';
+const token=local?location.hash.slice(1):'';
 if(token) sessionStorage.setItem('studio-key',token);
 history.replaceState(null,'',location.pathname);
 const main=document.querySelector('main'), statusLine=document.querySelector('#status');
@@ -20,7 +21,7 @@ async function request(suffix='',input){
     }
     return {ok:true};
   }
-  const opts={headers:{Authorization:'Bearer '+sessionStorage.getItem('studio-key')}};
+  const opts={headers:authHeaders()};
   if(input){
     opts.method='POST';
     const pdf=input instanceof File;
@@ -28,7 +29,7 @@ async function request(suffix='',input){
     opts.body=pdf?input:JSON.stringify(input);
   }
   const response=await fetch('/api/editor'+suffix,opts);
-  if(!response.ok)throw Error(response.status===503?'Studio is waiting for its database or editor key.':response.status===403?'Studio access denied. Check your key.':'Please check the fields and file size. Changes weren’t saved.');
+  if(!response.ok)throw Error(response.status===409?'That username is already in use.':response.status===503?'Studio is waiting for its database or editor key.':response.status===403?'Access denied. Sign in again.':'Please check the fields and file size. Changes weren’t saved.');
   return response.json();
 }
 async function save(path,values,view,id){
@@ -44,6 +45,7 @@ function show(view,id){
   if(!data)return;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   statusLine.textContent=view==='reader'?'Only approved work appears on the reader pages.':'Home copy, project credits and the founders’ note appear on save. Tick Publish to share a story or PDF on this site.';
+  if(view==='team'){showTeam();return}
   if(view==='reader'){
     main.innerHTML=data.readers.map(r=>`<article><h2>${safe(r.title)}</h2>
       <small>${safe(r.author)} · ${safe(r.received)} UTC · ${r.approved?'Published':'Private'}</small>
@@ -104,7 +106,7 @@ function show(view,id){
         if(remove)remove.checked=false;
         image.src=URL.createObjectURL(upload);
       }else if(item.street)image.src='assets/viewfinder-street.webp';
-      else if(item.image)fetch('/api/editor/photo/'+item.id,{headers:{Authorization:'Bearer '+sessionStorage.getItem('studio-key')}})
+      else if(item.image)fetch('/api/editor/photo/'+item.id,{headers:authHeaders()})
         .then(r=>r.blob()).then(blob=>{if(!file.files.length)image.src=URL.createObjectURL(blob)});
       else document.querySelector('#positioner').hidden=true;
     }
@@ -150,7 +152,7 @@ function show(view,id){
       save('/pdf',file,view);
     };
     if(item.pdf)document.querySelector('#download').onclick=async()=>{
-      const response=await fetch('/api/editor/issue.pdf',{headers:{Authorization:'Bearer '+sessionStorage.getItem('studio-key')}});
+      const response=await fetch('/api/editor/issue.pdf',{headers:authHeaders()});
       if(!response.ok){statusLine.textContent='Could not open PDF.';return}
       const link=document.createElement('a');
       link.href=URL.createObjectURL(await response.blob());
@@ -163,17 +165,72 @@ function show(view,id){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 const lock=document.querySelector('#lock');
-lock.onclick=()=>{sessionStorage.removeItem('studio-key');location.reload()};
+function authHeaders(){return local?{Authorization:'Bearer '+sessionStorage.getItem('studio-key')}:{}}
+async function staff(input){
+  const response=await fetch('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
+  if(!response.ok)throw Error(({403:'Sign-in failed. Check your credentials or request a new invitation.',409:'An owner already exists or this username is taken.',429:'Too many attempts. Try again in a minute.',503:'Studio is waiting for the database connection.'})[response.status]||'Could not complete sign-in. Please try again.');
+}
+function signin(mode='login'){
+  const login=mode==='login',owner=mode==='owner';
+  const title=login?'Staff sign in':owner?'Set up the owner':'Accept invitation';
+  main.innerHTML=`<form id="signin"><h2>${title}</h2>
+    <label>Username<input name="name" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9_\\-]{3,30}" autocomplete="username" title="3–30 letters, digits, hyphens or underscores"></label>
+    ${login?'':`<label>${owner?'Owner setup key from Render':'One-time invitation code'}<input name="code" type="password" required autocomplete="off"></label>`}
+    <label>${login?'Password':'Choose a password · at least 12 characters'}<input name="password" required type="password" minlength="12" maxlength="128" autocomplete="${login?'current-password':'new-password'}"></label>
+    <button type="submit">${login?'Sign in':'Create account'}</button>
+    ${login?'<button type="button" data-mode="activate">Use an invitation</button><details><summary>First time setting up Footnote?</summary><p>Only the owner needs the private setup key. Employees can join with their own invitation code.</p><button type="button" data-mode="owner">Set up owner account</button></details>':'<button type="button" data-mode="login">Back to sign in</button>'}
+    <p role="status"></p></form>`;
+  const form=main.querySelector('form');
+  form.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>signin(b.dataset.mode));
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const submit=form.querySelector('[type=submit]');
+    submit.disabled=true;
+    try{await staff({action:mode,...Object.fromEntries(new FormData(form))});await unlock()}
+    catch(err){form.querySelector('[role=status]').textContent=err.message}
+    finally{submit.disabled=false}
+  };
+}
+async function showTeam(input){
+  if(data?.staff?.role!=='owner')return;
+  statusLine.textContent='Editors can publish and moderate. Only you manage the team.';
+  main.innerHTML='<h2>Team access</h2>';
+  const section=main.firstChild;
+  try{
+    const result=await request('/team',input);
+    if(!section.isConnected)return;
+    main.insertAdjacentHTML('beforeend',`<form id="invite"><label>Choose an editor username<input name="name" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9_\\-]{3,30}" title="3–30 letters, digits, hyphens or underscores"></label><button>Create invitation</button></form>
+    ${result.code?`<div id="invitation">Send <strong>${safe(input.name)}</strong> their username and this code privately. Have them choose Use an invitation at ${safe(location.origin)}/studio.html. This code is shown once and expires in 24 hours.<input aria-label="Invitation code" readonly value="${safe(result.code)}"><button id="copy">Copy code</button></div>`:''}
+    ${result.editors.map(u=>`<div class="staff-row"><div><b>${safe(u.name)}</b> · ${safe(u.status)}</div><button data-revoke="${u.id}">Remove access</button></div>`).join('')}`);
+    main.querySelector('#invite').onsubmit=e=>{e.preventDefault();showTeam({action:'invite',name:e.target.elements.name.value})};
+    const copy=main.querySelector('#copy');
+    if(copy)copy.onclick=async()=>{try{await navigator.clipboard.writeText(result.code);copy.textContent='Copied'}catch{main.querySelector('#invitation input').select()}};
+    main.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=()=>{
+      if(confirm('Remove access for '+b.parentElement.querySelector('b').textContent+' and end all their sessions?'))showTeam({action:'revoke',id:Number(b.dataset.revoke)});
+    });
+  }catch(e){statusLine.textContent=e.message;main.insertAdjacentHTML('beforeend','<button id="retry">Return to team</button>');main.querySelector('#retry').onclick=()=>showTeam()}
+}
+
+lock.onclick=async()=>{
+  try{if(!local)await staff({action:'logout'});sessionStorage.removeItem('studio-key');location.reload()}
+  catch{statusLine.textContent='Could not sign out. Check your connection and retry.'}
+};
 async function unlock(){
-  if(sessionStorage.getItem('studio-key')){
+  if(!local||sessionStorage.getItem('studio-key')){
     try{
       data=await request();
       lock.hidden=false;
+      if(data.staff)lock.textContent='Sign out · '+data.staff.name;
+      document.querySelector('[data-view=team]').hidden=data.staff?.role!=='owner';
       document.querySelector('nav').hidden=false;
       show('issue');
       return;
     }catch(e){sessionStorage.removeItem('studio-key');statusLine.textContent=e.message}
   }else statusLine.textContent='Enter your private Studio key.';
+  if(!local){
+    if(statusLine.textContent.startsWith('Access denied'))statusLine.textContent='For Footnote staff. Reader accounts are separate.';
+    signin();return;
+  }
   main.innerHTML='<form><label>Studio key<input type="password" required autocomplete="off"></label><button>Unlock Studio</button></form>';
   main.querySelector('form').onsubmit=e=>{
     e.preventDefault();

@@ -12,13 +12,16 @@ The website and [Studio](https://www.footnoteofficial.studio/studio.html) use th
 ## Alternative all-Vercel API setup
 
 1. In the Footnote project on Vercel, connect a dedicated Neon database through Storage. Enable it for Production only. The API uses the pooled DATABASE_URL or POSTGRES_URL. Keep preview deployments separate from production data.
-2. Add FOOTNOTE_STUDIO_KEY as a sensitive production environment variable. Generate a unique 64-character random alphanumeric key in your password manager and keep it there. Never put credentials in a URL, client code, chat or Git. Replacing the key and redeploying revokes the previous Studio key.
+2. Add FOOTNOTE_STUDIO_KEY as a sensitive production environment variable. Generate a unique 64-character random alphanumeric key in your password manager and keep it there. Never put credentials in a URL, client code, chat or Git. This key can only initialize the first owner. Rotating it does not reset existing staff passwords.
 3. Deploy main on Node 24. The first database request automatically creates the fn_ tables and seeds the sample notebook and Japan projects. The database role needs schema creation permission. Existing edits survive redeployments. A missing database connection returns 503. Studio also requires the editor key.
 4. Verify /api/site responds with the published stories, /api/editor rejects unsigned requests and /studio.html unlocks with the key. Use a private window to check publication and reader sign-in. If you change environment variables, redeploy.
 
 ## Editors and readers
 
-Studio uses one shared editorial key. Lock Studio when finished. Reader accounts cannot publish. See [publishing instructions](LOCAL.md) for photo pins, credits and moderation. Studio saves changes to the connected database. Refresh the public site to see published edits. A GitHub push is only needed to change code or bundled artwork.
+At /studio.html open First time setting up Footnote and use the private setup key once to create the owner account. Keep the password safe. There is no email recovery yet. Never give employees the owner key.
+
+As owner, open Team, choose a username and create an invitation. Give that employee the username and code privately. They select Use an invitation and choose a password of at least 12 characters. The code expires in 24 hours or on first use. Only invite trusted editors. They can edit and publish site content and moderate reader submissions. They cannot manage the team. Remove access to cancel an invitation or end all sessions for that editor. To replace an editor's lost credentials, remove the account and issue a fresh invitation. Sessions expire after eight hours. Sign out when finished.
+ Reader accounts cannot publish. See [publishing instructions](LOCAL.md) for photo pins, credits and moderation. Studio saves changes to the connected database. Refresh the public site to see published edits. A GitHub push is only needed to change code or bundled artwork.
 
 PDFs up to 16 MiB upload in parts. One current PDF is supported. Replacements stay private until published. Photos up to 3 MiB and the current issue use database storage. Monitor storage, configure backups and test restores before scaling. Reader streaks are personal trackers. Add individual staff accounts, account recovery, privacy and retention policies before wider promotion.
 
