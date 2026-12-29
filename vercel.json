@@ -4,7 +4,7 @@
   "outputDirectory": "public",
   "rewrites": [
     {"source": "/studio", "destination": "/studio.html"},
-    {"source": "/api/:path*", "destination": "/api/backend?route=:path*"}
+    {"source": "/api/:path*", "destination": "https://footnote-studio.onrender.com/api/:path*"}
   ],
   "headers": [
     {"source": "/(.*)", "headers": [

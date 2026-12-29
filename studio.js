@@ -217,8 +217,9 @@ lock.onclick=async()=>{
 };
 async function unlock(){
   if(!local||sessionStorage.getItem('studio-key')){
+    const wake=setTimeout(()=>{statusLine.textContent='Studio is waking up. This can take about a minute.'},3500);
     try{
-      data=await request();
+      data=await request().finally(()=>clearTimeout(wake));
       lock.hidden=false;
       if(data.staff)lock.textContent='Sign out · '+data.staff.name;
       document.querySelector('[data-view=team]').hidden=data.staff?.role!=='owner';

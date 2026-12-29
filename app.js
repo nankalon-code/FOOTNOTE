@@ -394,18 +394,30 @@ function bloom(){
 }
 
 async function start(){
+  // Show the packaged cover immediately while the free service wakes up.
+  const coverFirst=currentPath==='home';
+  if(coverFirst){
+    applyEdition();
+    paintCover();
+    render();
+    revealContent();
+    paintPostcards();
+  }
   if(location.protocol!=='file:'){
     try{
-      const response=await fetch('/api/site',{signal:AbortSignal.timeout(12000)});
+      const response=await fetch('/api/site',{signal:AbortSignal.timeout(70000)});
       if(response.ok){
         const data=await response.json();
         if(Array.isArray(data.readers)){catalog={...catalog,...data,note:data.note||catalog.note};connected=true}
       }
     }catch{ /* The packaged preview also works without a local server. */ }
   }
+  if(coverFirst&&!connected)return;
   applyEdition();
   if(connected)await membership().catch(()=>{});
   paintCover();
+  // Preserve scroll, game progress and drafts if the reader has moved on.
+  if(coverFirst&&currentPath!=='account')return;
   render();
   revealContent();
   paintPostcards();
