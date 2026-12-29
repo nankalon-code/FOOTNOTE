@@ -13,7 +13,7 @@ test('Postgres publishing, moderation and reader isolation',async t=>{
   };
   await initialize(pool);
   await initialize(pool);
-  const key=randomBytes(32).toString('hex');
+  const key=randomBytes(32).toString('base64');
   const api=handler(async()=>pool,{FOOTNOTE_STUDIO_KEY:key});
   const host='footnote.example';
   let cookie='',staff='';

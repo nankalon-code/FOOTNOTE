@@ -16,7 +16,7 @@ const origin=hosted?new URL(process.env.FOOTNOTE_ORIGIN||process.env.RENDER_EXTE
 const host=new URL(origin).host;
 if(hosted && (!origin.startsWith('https://') || !process.env.FOOTNOTE_DATA ||
    !path.isAbsolute(process.env.FOOTNOTE_DATA) || !fs.existsSync(process.env.FOOTNOTE_DATA) ||
-   !/^[a-zA-Z0-9_-]{43,128}$/.test(process.env.FOOTNOTE_STUDIO_KEY||'')))
+   !/^(?:[a-zA-Z0-9_-]{43,128}|[A-Za-z0-9+/]{43}=)$/.test(process.env.FOOTNOTE_STUDIO_KEY||'')))
   throw Error('Configure HTTPS, a mounted data directory and a random Studio key. See README.md');
 const dir = process.env.FOOTNOTE_DATA || path.join(__dirname, '..', '.footnote-local');
 fs.mkdirSync(dir, {recursive:true, mode:0o700});

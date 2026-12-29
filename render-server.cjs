@@ -1,6 +1,6 @@
 const http=require('node:http');
 const api=require('./api/backend.js');
-if(!process.env.DATABASE_URL||!/^[a-zA-Z0-9_-]{43,128}$/.test(process.env.FOOTNOTE_STUDIO_KEY||'')){
+if(!process.env.DATABASE_URL||!/^(?:[a-zA-Z0-9_-]{43,128}|[A-Za-z0-9+/]{43}=)$/.test(process.env.FOOTNOTE_STUDIO_KEY||'')){
   throw Error('Set DATABASE_URL and FOOTNOTE_STUDIO_KEY on Render.');
 }
 http.createServer((req,res)=>{
