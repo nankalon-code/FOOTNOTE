@@ -8,3 +8,6 @@ key
 drafts.cjs
 local-projects.cjs
 node_modules/
+
+/public/
+.vercel/

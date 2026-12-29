@@ -5,6 +5,21 @@ const main=document.querySelector('main'), statusLine=document.querySelector('#s
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let data;
 async function request(suffix='',input){
+  if(input instanceof File && data?.chunkPDF){
+    const batch=crypto.randomUUID(),size=2097152,count=Math.ceil(input.size/size);
+    if(!count)throw Error('Choose a nonempty PDF.');
+    for(let index=0;index<count;index++){
+      statusLine.textContent='Uploading PDF · '+(index+1)+' of '+count;
+      const bytes=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result.split(',')[1]);
+        reader.onerror=()=>reject(Error('Could not read PDF.'));
+        reader.readAsDataURL(input.slice(index*size,(index+1)*size));
+      });
+      await request(suffix,{batch,index,count,bytes});
+    }
+    return {ok:true};
+  }
   const opts={headers:{Authorization:'Bearer '+sessionStorage.getItem('studio-key')}};
   if(input){
     opts.method='POST';
@@ -13,7 +28,7 @@ async function request(suffix='',input){
     opts.body=pdf?input:JSON.stringify(input);
   }
   const response=await fetch('/api/editor'+suffix,opts);
-  if(!response.ok)throw Error(response.status===403?'Studio access denied. Check your key.':'Please check the fields and file size. Changes weren’t saved.');
+  if(!response.ok)throw Error(response.status===503?'Studio is waiting for its database or editor key.':response.status===403?'Studio access denied. Check your key.':'Please check the fields and file size. Changes weren’t saved.');
   return response.json();
 }
 async function save(path,values,view,id){
@@ -41,6 +56,7 @@ function show(view,id){
   }
   const project=view==='project',issue=view==='issue', story=view==='story';
   const list=issue?[data.issue]:story?data.stories:project?data.projects:data.products;
+  if(!list.length)id='new';
   const item=id==='new'?{}:list.find(i=>i.id===id)||list[0];
   function field(name,label,limit,rows){
     const v=name==='body'?item.body?.join('\n\n'):item[name];

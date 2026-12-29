@@ -17,7 +17,7 @@ function library(){
   ]);
 }
 function account(){
-  if(!connected)return head('MY FOOTNOTE','Offline','Open the local server to use your reader account.');
+  if(!connected)return head('MY FOOTNOTE','Offline','Reader accounts are temporarily unavailable. Please try again later.');
   if(!profile)return `<section class="my-page"><small>MY FOOTNOTE / READER PASS</small><h1>Keep your place.</h1>
     <p>Save stories and collect a stamp for each day you read or solve a puzzle. You can also explore without an account.</p>
     <form id="member-form"><label>Username<input autocomplete="username" name="name" pattern="[a-zA-Z0-9_\\-]{3,30}" title="3–30 letters, digits, underscores or hyphens" required maxlength="30"></label>

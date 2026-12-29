@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source": "/studio", "destination": "/studio.html"},
+    {"source": "/api/:path*", "destination": "/api/backend?route=:path*"}
+  ],
+  "headers": [
+    {"source": "/(.*)", "headers": [
+      {"key": "X-Content-Type-Options", "value": "nosniff"},
+      {"key": "Referrer-Policy", "value": "no-referrer"},
+      {"key": "X-Frame-Options", "value": "DENY"},
+      {"key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"}
+    ]}
+  ]
+}

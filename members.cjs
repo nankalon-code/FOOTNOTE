@@ -72,4 +72,4 @@ module.exports=function members(db,validate,available){
       saved:db.prepare('SELECT item FROM saved WHERE uid=? ORDER BY rowid DESC').all(id).map(r=>r.item)};
   };
 };
-module.exports.streak=streak;
+Object.assign(module.exports,{streak,today,random,digest,derive});

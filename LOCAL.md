@@ -16,4 +16,4 @@ Refresh the reader page after editing. The sample notebook and initial project c
 
 Choose Sign in and then Create an account. Use a unique password. There is no email or password recovery in this preview. A completion stamp is recorded when a signed-in reader marks a piece read or finishes a puzzle. Days use the time zone at registration. A missed calendar day resets the current streak. Completions are personal records based on browser events, unsuitable for competitive rewards.
 
-The default server accepts only local connections. For hosted mode see README.md. Never publish the entire source directory as a static site. Public launch needs hosted storage, backups, HTTPS, account recovery, moderation and a privacy review. Test separately using PORT and FOOTNOTE_DATA set to an unused port and a fresh private directory.
+The default server accepts only local connections. Vercel uses a separate Neon database. See README.md. Never publish the entire source directory as a static site. Review backups, account recovery and privacy before opening registration widely. Test separately using PORT and FOOTNOTE_DATA set to an unused port and a fresh private directory.

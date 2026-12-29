@@ -396,7 +396,7 @@ function bloom(){
 async function start(){
   if(location.protocol!=='file:'){
     try{
-      const response=await fetch('/api/site',{signal:AbortSignal.timeout(2800)});
+      const response=await fetch('/api/site',{signal:AbortSignal.timeout(12000)});
       if(response.ok){
         const data=await response.json();
         if(Array.isArray(data.readers)){catalog={...catalog,...data,note:data.note||catalog.note};connected=true}
