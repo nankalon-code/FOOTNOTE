@@ -66,6 +66,32 @@ function founders() {
     <h2>Why Footnote?</h2><p>${escapeText(catalog.note.replace("We made a magazine where those conversations can sit together.","We’re building a magazine where those conversations can sit together."))}</p>
     <a href="#readers">Write for the reader pages ↗</a></section>`;
 }
+function contact(){
+  return head('CONTACT','Write to the editors','Your message and email address go to the Footnote team and will stay private.')+
+    `<div class="read-spread reader-work"><div>${art('paper')}<p>Writing for publication? <a href="#readers">Send a reader letter ↗</a></p></div>
+    <form class="writing" id="contact-form">
+      <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+      <label>Message<textarea name="body" rows="7" required maxlength="4000"></textarea></label>
+      <button type="submit" class="button" ${connected?'':'disabled'}>Send message</button>
+      <p role="status" class="status">${connected?'':'Offline. Reconnect and refresh to send.'}</p>
+    </form></div>`;
+}
+async function sendContact(event){
+  event.preventDefault();
+  const form=event.currentTarget, button=form.querySelector('button'), status=form.querySelector('.status');
+  button.disabled=true;
+  status.textContent='Sending…';
+  try{
+    const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    if(response.status===429){status.textContent='Please try again in a minute.';return}
+    if(!response.ok||!(await response.json()).ok)throw Error();
+    form.reset();
+    status.textContent='Your message reached the editors. Thank you!';
+  }catch{status.textContent='Could not send. Check your details and try again.'}
+  finally{button.disabled=false}
+}
 function readers() {
   return returnLink('community')+head('LETTERS TO FOOTNOTE','Write a letter','We review every piece before sharing it. You can also save a draft on this device.')+
     `<div class="read-spread reader-work">
@@ -131,6 +157,7 @@ function render(){
   else if(type==='article')html=photoArticle(catalog.stories.find(s=>'article-'+s.id===path));
   else if(path==='country') html=japanNotes();
   else if(path==='archive') html=projects();
+  else if(path==='contact') html=contact();
   else if(path==='readers') html=readers();
   else if(type==='reader') html=readLetter(catalog.readers.find(r=>'reader-'+r.id===path));
   else if(path==='reading')html=returnLink('play')+head('THE READING ROOM','The Pillow Book','Sei Shōnagon · A reading exercise')+
@@ -153,6 +180,7 @@ document.querySelectorAll('[data-stop]').forEach(button=>button.onclick=()=>{
   target.scrollIntoView({block:'center',behavior:motionPreference.matches?'instant':'smooth'});
 });
 clearInterval(journalTimer);
+if(path==='contact')q('#contact-form').onsubmit=sendContact;
 if(path==='readers')setupSubmission();
 if(q('#read-mode'))q('#read-mode').onclick=e=>{
   const text=q('.edition-pages').classList.toggle('text-mode');
@@ -396,7 +424,7 @@ function bloom(){
 async function start(){
   if(location.protocol!=='file:'){
     try{
-      const response=await fetch('/api/site',{signal:AbortSignal.timeout(2800)});
+      const response=await fetch('/api/site',{signal:AbortSignal.timeout(20000)});
       if(response.ok){
         const data=await response.json();
         if(Array.isArray(data.readers)){catalog={...catalog,...data,note:data.note||catalog.note};connected=true}

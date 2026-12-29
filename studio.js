@@ -29,6 +29,18 @@ function show(view,id){
   if(!data)return;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   statusLine.textContent=view==='reader'?'Only approved work appears on the reader pages.':'Home copy, project credits and the founders’ note appear on save. Tick Publish to share a story or PDF on this site.';
+  if(view==='contact'){
+    statusLine.textContent='Latest 100 private messages. Reply from your email account.';
+    const inbox=document.createElement('section');
+    main.replaceChildren(inbox);
+    inbox.textContent='Loading messages…';
+    request('/messages').then(messages=>{
+      inbox.innerHTML=messages.map(m=>`<article><h2>${safe(m.name)}</h2>
+        <small>${safe(m.email)} · ${safe(m.received)} UTC</small>
+        <pre>${safe(m.body)}</pre></article>`).join('')||'No messages yet.';
+    }).catch(e=>{inbox.textContent=e.message});
+    return;
+  }
   if(view==='reader'){
     main.innerHTML=data.readers.map(r=>`<article><h2>${safe(r.title)}</h2>
       <small>${safe(r.author)} · ${safe(r.received)} UTC · ${r.approved?'Published':'Private'}</small>

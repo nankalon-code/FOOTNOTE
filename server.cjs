@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const {DatabaseSync} = require('node:sqlite');
+async function start(){
 const hosted=Boolean(process.env.FOOTNOTE_ORIGIN || process.env.RENDER_EXTERNAL_URL);
 const localFile=name=>!hosted && fs.existsSync(path.join(__dirname,name));
 const {PUBLICATION,FEATURES,CATALOG}=localFile('drafts.cjs')?require('./drafts.cjs'):{
@@ -14,45 +14,50 @@ const {PUBLICATION,FEATURES,CATALOG}=localFile('drafts.cjs')?require('./drafts.c
 const port = Number(process.env.PORT || 4188);
 const origin=hosted?new URL(process.env.FOOTNOTE_ORIGIN||process.env.RENDER_EXTERNAL_URL).origin:'http://127.0.0.1:'+port;
 const host=new URL(origin).host;
-if(hosted && (!origin.startsWith('https://') || !process.env.FOOTNOTE_DATA ||
-   !path.isAbsolute(process.env.FOOTNOTE_DATA) || !fs.existsSync(process.env.FOOTNOTE_DATA) ||
-   !/^[a-zA-Z0-9_-]{43,128}$/.test(process.env.FOOTNOTE_STUDIO_KEY||'')))
-  throw Error('Configure HTTPS, a mounted data directory and a random Studio key. See README.md');
+if(hosted && (!origin.startsWith('https://') || !process.env.DATABASE_URL ||
+   !/^[a-zA-Z0-9_+\/-]{43,128}={0,2}$/.test(process.env.FOOTNOTE_STUDIO_KEY||'')))
+  throw Error('Configure HTTPS, DATABASE_URL and a random Studio key. See README.md');
 const dir = process.env.FOOTNOTE_DATA || path.join(__dirname, '..', '.footnote-local');
-fs.mkdirSync(dir, {recursive:true, mode:0o700});
-const db = new DatabaseSync(path.join(dir, 'editorial.sqlite'));
-db.exec(`
+if(!hosted)fs.mkdirSync(dir, {recursive:true, mode:0o700});
+const db=await require('./database.cjs')(dir,hosted);
+const blob=db.postgres?'BYTEA':'BLOB';
+const identity=db.postgres?'SERIAL':'INTEGER';
+await db.exec(`
   CREATE TABLE IF NOT EXISTS content (
-    kind TEXT, id TEXT, item TEXT NOT NULL, PRIMARY KEY(kind,id)
+    kind TEXT, id TEXT, item TEXT NOT NULL, ${db.postgres?"rowid BIGSERIAL,":""} PRIMARY KEY(kind,id)
   );
   CREATE TABLE IF NOT EXISTS submissions (
-    id INTEGER PRIMARY KEY, title TEXT, author TEXT, body TEXT,
+    id ${identity} PRIMARY KEY, title TEXT, author TEXT, body TEXT,
     received TEXT DEFAULT CURRENT_TIMESTAMP, approved INTEGER DEFAULT 0
   );
-  CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, mime TEXT, bytes BLOB);
-  CREATE TABLE IF NOT EXISTS attachment (id INTEGER PRIMARY KEY, pdf BLOB);
+  CREATE TABLE IF NOT EXISTS messages (
+    id ${identity} PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL,
+    body TEXT NOT NULL, received TEXT DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, mime TEXT, bytes ${blob});
+  CREATE TABLE IF NOT EXISTS attachment (id INTEGER PRIMARY KEY, pdf ${blob});
 `);
-const seed = db.prepare('INSERT OR IGNORE INTO content VALUES(?,?,?)');
+const seed = db.prepare('INSERT INTO content(kind,id,item) VALUES(?,?,?) ON CONFLICT DO NOTHING');
 const {japanFeatures,coverLine,photoStudy}=require('./content.js');
-seed.run('story',photoStudy.id,JSON.stringify(photoStudy));
+await seed.run('story',photoStudy.id,JSON.stringify(photoStudy));
 for(const {id,title,intro,credit} of japanFeatures)
-  seed.run('project',id,JSON.stringify({id,title,intro,credit}));
-seed.run('issue','current',JSON.stringify(PUBLICATION));
-for(const item of FEATURES) seed.run('story',item.id,JSON.stringify(item));
-for(const item of CATALOG) seed.run('product',item.id,JSON.stringify(item));
-const list = kind => db.prepare('SELECT item FROM content WHERE kind=? ORDER BY rowid').all(kind).map(r=>JSON.parse(r.item));
-function data(editor) {
-  const issue = list('issue')[0];
-  issue.pdf = !!db.prepare('SELECT 1 FROM attachment WHERE id=1').get();
-  const readers = db.prepare('SELECT * FROM submissions '+(editor?'':'WHERE approved=1 ')+'ORDER BY id DESC').all();
-  const records=list('project');
+  await seed.run('project',id,JSON.stringify({id,title,intro,credit}));
+await seed.run('issue','current',JSON.stringify(PUBLICATION));
+for(const item of FEATURES) await seed.run('story',item.id,JSON.stringify(item));
+for(const item of CATALOG) await seed.run('product',item.id,JSON.stringify(item));
+const list = async kind => (await db.prepare('SELECT item FROM content WHERE kind=? ORDER BY rowid').all(kind)).map(r=>JSON.parse(r.item));
+async function data(editor) {
+  const issue = (await list('issue'))[0];
+  issue.pdf = !!await db.prepare('SELECT 1 FROM attachment WHERE id=1').get();
+  const readers = await db.prepare('SELECT * FROM submissions '+(editor?'':'WHERE approved=1 ')+'ORDER BY id DESC').all();
+  const records=(await list('project'));
   const projects=japanFeatures.map(p=>records.find(i=>i.id===p.id));
   issue.coverLine ??=coverLine;
-  const stories=list('story');
+  const stories=(await list('story'));
   if(!editor)return {readers,note:issue.note,coverLine:issue.coverLine,projects,
     stories:stories.filter(s=>s.published===true).reverse(),
     magazine:issue.pdf && issue.published?{title:issue.title,number:issue.number,intro:issue.intro}:null};
-  return {issue, projects, stories, products:list('product'), readers};
+  return {issue, projects, stories, products:(await list('product')), readers};
 }
 const keyPath = path.join(dir, 'key');
 if(!hosted && !fs.existsSync(keyPath)) fs.writeFileSync(keyPath,crypto.randomBytes(32).toString('hex'),{mode:0o600});
@@ -90,14 +95,14 @@ async function read(req,pdf=false) {
   return input;
 }
 
-function hidePDF(){
-  db.exec("UPDATE content SET item=json_remove(item,'$.published') WHERE kind='issue'");
+async function hidePDF(){
+  await db.exec(db.postgres?"UPDATE content SET item=(item::jsonb - 'published')::text WHERE kind='issue'":"UPDATE content SET item=json_remove(item,'$.published') WHERE kind='issue'");
 }
-function edit(input) {
+async function edit(input) {
   const {kind,id} = input;
   validate(['issue','product','story','project'].includes(kind));
   validate(typeof id==='string' && /^[a-z0-9-]{1,60}$/.test(id));
-  const record=db.prepare('SELECT item FROM content WHERE kind=? AND id=?').get(kind,id);
+  const record=await db.prepare('SELECT item FROM content WHERE kind=? AND id=?').get(kind,id);
   validate(record || (['product','story'].includes(kind) && id==='new'));
   const item = record ? JSON.parse(record.item) : {id:crypto.randomUUID()};
   function optional(key,limit){
@@ -112,12 +117,12 @@ function edit(input) {
     item.intro=field(input,'intro',650);
   }else if(kind==='issue') {
     optional('coverLine',350);
-    validate(!item.published||db.prepare('SELECT 1 FROM attachment WHERE id=1').get());
+    validate(!item.published||await db.prepare('SELECT 1 FROM attachment WHERE id=1').get());
     item.intro=field(input,'intro',650);
     item.note=field(input,'note',2500);
     optional('editorNote',400);
     optional('lead',60);
-    validate(!item.lead || list('story').some(s=>s.id===item.lead));
+    validate(!item.lead || (await list('story')).some(s=>s.id===item.lead));
     item.number=field(input,'number',10);
   } else {
     item.desc=field(input,'desc',400);
@@ -145,23 +150,24 @@ function edit(input) {
     const bytes=Buffer.from(match[2],'base64');
     const mime=match[1];
     validate(bytes.length<=3145728 && (mime==='jpeg'?bytes.readUInt16BE(0)===0xffd8:mime==='png'?bytes.toString('hex',0,8)==='89504e470d0a1a0a':bytes.toString('ascii',8,12)==='WEBP'));
-    db.prepare('INSERT OR REPLACE INTO photos VALUES(?,?,?)').run(item.id,'image/'+mime,bytes);
+    await db.prepare('INSERT INTO photos VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET mime=excluded.mime,bytes=excluded.bytes').run(item.id,'image/'+mime,bytes);
     item.image=true;
     item.street=false;
   }else if(kind==='story' && input.removePhoto){
-    db.prepare('DELETE FROM photos WHERE id=?').run(item.id);
+    await db.prepare('DELETE FROM photos WHERE id=?').run(item.id);
     item.pins=[];
     item.image=false;
     item.street=false;
   }
-  db.prepare('INSERT INTO content VALUES(?,?,?) ON CONFLICT(kind,id) DO UPDATE SET item=excluded.item')
+  await db.prepare('INSERT INTO content(kind,id,item) VALUES(?,?,?) ON CONFLICT(kind,id) DO UPDATE SET item=excluded.item')
     .run(kind,item.id || 'current',JSON.stringify(item));
 }
-const member=require('./members.cjs')(db,validate,path=>{
-  const site=data(false);
+const member=await require('./members.cjs')(db,validate,async path=>{
+  const site=(await data(false));
   return path==='reading'||site.projects.some(i=>'japan-'+i.id===path)||
     site.stories.some(i=>'article-'+i.id===path)||site.readers.some(i=>'reader-'+i.id===path);
 });
+let messageTimes=[];
 const server = http.createServer(async (req,res)=>{
   const json = (value,status=200)=>{
     res.writeHead(status,{'Content-Type':'application/json;charset=utf-8'});
@@ -181,19 +187,21 @@ const server = http.createServer(async (req,res)=>{
     const editor=route.startsWith('/api/editor');
     if(editor) validate(req.headers.authorization==='Bearer '+key,403);
     if(req.method==='GET' || req.method==='HEAD'){
-      if(route==='/api/site' || route==='/api/editor') return json(data(editor));
+      if(route==='/api/editor/messages')
+        return json(await db.prepare('SELECT * FROM messages ORDER BY id DESC LIMIT 100').all());
+      if(route==='/api/site' || route==='/api/editor') return json(await data(editor));
       if(route==='/api/member')return json(await member(req,res));
       if(route.startsWith('/api/editor/photo/')||route.startsWith('/api/photo/')){
         const id=route.slice(editor?18:11);
-        validate(editor||data(false).stories.some(s=>s.id===id),404);
-        const photo=db.prepare('SELECT * FROM photos WHERE id=?').get(id);
+        validate(editor||(await data(false)).stories.some(s=>s.id===id),404);
+        const photo=await db.prepare('SELECT * FROM photos WHERE id=?').get(id);
         validate(photo,404);
         res.setHeader('Content-Type',photo.mime);
         return res.end(photo.bytes);
       }
       if(route==='/api/editor/issue.pdf'||route==='/api/issue.pdf'){
-        validate(editor||data(false).magazine,404);
-        const row=db.prepare('SELECT pdf FROM attachment WHERE id=1').get();
+        validate(editor||(await data(false)).magazine,404);
+        const row=await db.prepare('SELECT pdf FROM attachment WHERE id=1').get();
         validate(row,404);
         res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="Footnote.pdf"'});
         return res.end(row.pdf);
@@ -209,20 +217,28 @@ const server = http.createServer(async (req,res)=>{
     validate(req.headers.origin===origin,403);
     if(route==='/api/editor/pdf'){
       const pdf=await read(req,true);
-      hidePDF();
-      db.prepare('INSERT OR REPLACE INTO attachment VALUES(1,?)').run(pdf);
+      await hidePDF();
+      await db.prepare('INSERT INTO attachment VALUES(1,?) ON CONFLICT(id) DO UPDATE SET pdf=excluded.pdf').run(pdf);
     } else {
       const input=await read(req);
       if(route==='/api/member')return json(await member(req,res,input));
-      if(route==='/api/submit'){
+      if(route==='/api/contact'){
+        const email=field(input,'email',254);
+        validate(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        const name=field(input,'name',80), body=field(input,'body',4000);
+        messageTimes=messageTimes.filter(t=>Date.now()-t<60000);
+        validate(messageTimes.length<20,429);
+        await db.prepare('INSERT INTO messages(name,email,body) VALUES(?,?,?)').run(name,email,body);
+        messageTimes.push(Date.now());
+      } else if(route==='/api/submit'){
         validate(input.consent===true);
-        db.prepare('INSERT INTO submissions(title,author,body) VALUES(?,?,?)')
+        await db.prepare('INSERT INTO submissions(title,author,body) VALUES(?,?,?)')
           .run(field(input,'title',140),field(input,'author',80),field(input,'body',10000));
       } else if(route==='/api/editor/review'){
         validate(Number.isInteger(input.id) && typeof input.approved==='boolean');
-        validate(db.prepare('UPDATE submissions SET approved=? WHERE id=?').run(+input.approved,input.id).changes,404);
-      } else if(route==='/api/editor/content') edit(input);
-      else if(route==='/api/editor/unlink') {hidePDF();db.exec('DELETE FROM attachment WHERE id=1')}
+        validate((await db.prepare('UPDATE submissions SET approved=? WHERE id=?').run(+input.approved,input.id)).changes,404);
+      } else if(route==='/api/editor/content') await edit(input);
+      else if(route==='/api/editor/unlink') {await hidePDF();await db.exec('DELETE FROM attachment WHERE id=1')}
       else validate(false,404);
     }
     json({ok:true});
@@ -232,3 +248,6 @@ const server = http.createServer(async (req,res)=>{
   }
 });
 server.listen(port,hosted?'0.0.0.0':'127.0.0.1',()=>console.log('Footnote preview',origin));
+
+}
+start().catch(error=>{console.error('Startup failed',error.code||error.name,'Check DATABASE_URL, HTTPS and Studio key settings.');process.exit(1)});
